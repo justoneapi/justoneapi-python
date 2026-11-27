@@ -8,6 +8,7 @@ build/
 .idea/
 .pytest_cache/
 .mypy_cache/
+/.playwright-mcp/
 .coverage
 coverage.xml
 openapi/public-api.previous.json
