@@ -9,6 +9,19 @@ from justoneapi._response import ApiResponse
 class ToutiaoResource(BaseResource):
     """Generated resource for Toutiao."""
 
+    def hot_list_v1(
+        self,
+    ) -> ApiResponse[Any]:
+        """
+        Hot List
+
+        Retrieves the current topics ranked on Toutiao's public main hot list, with popularity scores and original links. Use it to monitor trending news and topics.
+        """
+        return self._get(
+            "/api/toutiao/hot-list/v1",
+            {},
+        )
+
     def get_article_detail_v1(
         self,
         *,

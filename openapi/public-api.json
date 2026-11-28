@@ -88444,6 +88444,164 @@
         ]
       }
     },
+    "/api/toutiao/hot-list/v1": {
+      "get": {
+        "description": "Retrieves the current topics ranked on Toutiao's public main hot list, with popularity scores and original links. Use it to monitor trending news and topics.",
+        "operationId": "getApiToutiaoHotListV1",
+        "parameters": [
+          {
+            "description": "Authentication token required to access the API.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "properties": {
+                          "pinned_list": {
+                            "description": "Topics pinned above the main list, in source order. Empty when Toutiao has no pinned topics.",
+                            "items": {
+                              "properties": {
+                                "hot_value": {
+                                  "description": "Toutiao's popularity score for the pinned topic, or null when unavailable.",
+                                  "minimum": 0,
+                                  "type": [
+                                    "integer",
+                                    "null"
+                                  ]
+                                },
+                                "url": {
+                                  "description": "The original Toutiao link for the pinned topic, or null when unavailable.",
+                                  "format": "uri",
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "word": {
+                                  "description": "The pinned topic title.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hot_value",
+                                "url",
+                                "word"
+                              ],
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "word_list": {
+                            "description": "Topics in the order shown on Toutiao's main hot list.",
+                            "items": {
+                              "properties": {
+                                "hot_value": {
+                                  "description": "Toutiao's popularity score for the topic.",
+                                  "minimum": 0,
+                                  "type": "integer"
+                                },
+                                "rank": {
+                                  "description": "Position on the main list, starting at 1.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                },
+                                "url": {
+                                  "description": "The original Toutiao link for the topic.",
+                                  "format": "uri",
+                                  "type": "string"
+                                },
+                                "word": {
+                                  "description": "The topic title.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hot_value",
+                                "rank",
+                                "url",
+                                "word"
+                              ],
+                              "type": "object"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "pinned_list",
+                          "word_list"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Hot List",
+        "tags": [
+          "Toutiao"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "hot-list-v1",
+        "x-endpoint-family": "toutiao_hot_list",
+        "x-highlights": [],
+        "x-order": "27000950",
+        "x-search-aliases": [
+          "Toutiao trending topics",
+          "今日头条热榜",
+          "头条热榜",
+          "今日头条热搜"
+        ]
+      }
+    },
     "/api/toutiao/search/v1": {
       "get": {
         "deprecated": true,
@@ -140149,5 +140307,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "946b5351137c6c71"
+  "x-openapi-release-id": "fe0a3df7d55cfb0a"
 }
