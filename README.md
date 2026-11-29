@@ -272,6 +272,10 @@ except BusinessError as exc:
 - [实时热点 (V1)](https://docs.justoneapi.com/zh/api/douyin-index/realtime-hotspots-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-index/get-realtime-hotspots/v1 -->
 - [创建指南 (V1)](https://docs.justoneapi.com/zh/api/douyin-index/creation-guide-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-index/get-creation-guide/v1 -->
 
+### 百度指数
+
+- [每日关键词搜索指数 (V1)](https://docs.justoneapi.com/zh/api/baidu-index/daily-keyword-search-index-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/baidu-index/get-keyword-index/v1 -->
+
 ### 抖音巨量星图
 
 - [创作者搜索 (V1)](https://docs.justoneapi.com/zh/api/douyin-creator-marketplace-xingtu/creator-search-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-xingtu/gw/api/gsearch/search_for_author_square/v1 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiDouyinXingtuGwApiGsearchSearchForAuthorSquareV1.json)</sub>
@@ -593,6 +597,10 @@ except BusinessError as exc:
 - [用户ID (V1)](https://docs.justoneapi.com/zh/api/toutiao/user-id-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/toutiao/get-user-id/v1 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiToutiaoGetUserIdV1.json)</sub>
 - [App关键词搜索 (V1)（已弃用）](https://docs.justoneapi.com/zh/api/toutiao/app-keyword-search-v1-deprecated?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list#deprecated) <!-- api-operation:GET /api/toutiao/search/v1 -->
 - [网页关键词搜索 (V2)](https://docs.justoneapi.com/zh/api/toutiao/web-keyword-search-v2?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/toutiao/search/v2 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiToutiaoSearchV2.json)</sub>
+
+### 百度贴吧
+
+- [热门榜单 (V1)](https://docs.justoneapi.com/zh/api/baidu-tieba/hot-list-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/baidu-tieba/hot-list/v1 -->
 
 ### 知乎
 

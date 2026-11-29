@@ -272,6 +272,10 @@ The API list below is generated from OpenAPI and shows the current public API ca
 - [Realtime Hotspots (V1)](https://docs.justoneapi.com/en/api/douyin-index/realtime-hotspots-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-index/get-realtime-hotspots/v1 -->
 - [Creation Guide (V1)](https://docs.justoneapi.com/en/api/douyin-index/creation-guide-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-index/get-creation-guide/v1 -->
 
+### Baidu Index
+
+- [Daily Keyword Search Index (V1)](https://docs.justoneapi.com/en/api/baidu-index/daily-keyword-search-index-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/baidu-index/get-keyword-index/v1 -->
+
 ### Douyin Creator Marketplace (Xingtu)
 
 - [Creator Search (V1)](https://docs.justoneapi.com/en/api/douyin-creator-marketplace-xingtu/creator-search-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/douyin-xingtu/gw/api/gsearch/search_for_author_square/v1 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiDouyinXingtuGwApiGsearchSearchForAuthorSquareV1.json)</sub>
@@ -593,6 +597,10 @@ The API list below is generated from OpenAPI and shows the current public API ca
 - [User ID (V1)](https://docs.justoneapi.com/en/api/toutiao/user-id-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/toutiao/get-user-id/v1 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiToutiaoGetUserIdV1.json)</sub>
 - [App Keyword Search (V1) (Deprecated)](https://docs.justoneapi.com/en/api/toutiao/app-keyword-search-v1-deprecated?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list#deprecated) <!-- api-operation:GET /api/toutiao/search/v1 -->
 - [Web Keyword Search (V2)](https://docs.justoneapi.com/en/api/toutiao/web-keyword-search-v2?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/toutiao/search/v2 --> <sub>[JSON](https://github.com/justoneapi/justoneapi-python/blob/main/docs/api-examples/getApiToutiaoSearchV2.json)</sub>
+
+### Baidu Tieba
+
+- [Hot List (V1)](https://docs.justoneapi.com/en/api/baidu-tieba/hot-list-v1?utm_source=github.com&utm_medium=referral&utm_campaign=justoneapi_official_justoneapi_python&utm_content=repo_readme_api_list) <!-- api-operation:GET /api/baidu-tieba/hot-list/v1 -->
 
 ### Zhihu
 
