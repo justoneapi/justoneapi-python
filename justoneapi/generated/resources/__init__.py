@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from justoneapi.generated.resources.aliexpress import AliexpressResource
 from justoneapi.generated.resources.amazon import AmazonResource
+from justoneapi.generated.resources.baidu_index import BaiduIndexResource
+from justoneapi.generated.resources.baidu_tieba import BaiduTiebaResource
 from justoneapi.generated.resources.beike import BeikeResource
 from justoneapi.generated.resources.bilibili import BilibiliResource
 from justoneapi.generated.resources.dewu import DewuResource
@@ -45,6 +47,8 @@ from justoneapi.generated.resources.zhihu import ZhihuResource
 RESOURCE_CLASSES = {
     "aliexpress": AliexpressResource,
     "amazon": AmazonResource,
+    "baidu_index": BaiduIndexResource,
+    "baidu_tieba": BaiduTiebaResource,
     "beike": BeikeResource,
     "bilibili": BilibiliResource,
     "dewu": DewuResource,
@@ -89,6 +93,8 @@ RESOURCE_CLASSES = {
 __all__ = [
     "AliexpressResource",
     "AmazonResource",
+    "BaiduIndexResource",
+    "BaiduTiebaResource",
     "BeikeResource",
     "BilibiliResource",
     "DewuResource",

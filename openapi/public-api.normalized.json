@@ -10236,6 +10236,321 @@
         ]
       }
     },
+    "/api/baidu-index/get-keyword-index/v1": {
+      "get": {
+        "description": "Retrieves the Baidu Search Index for one keyword, calendar day, region, and device scope. Use separate requests to compare keywords, places, or dates.",
+        "operationId": "getApiBaiduIndexGetKeywordIndexV1",
+        "parameters": [
+          {
+            "description": "One keyword of up to 20 characters.",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "schema": {
+              "maxLength": 20,
+              "minLength": 1,
+              "type": "string"
+            },
+            "x-sdk-python-name": "keyword"
+          },
+          {
+            "description": "One past calendar date in China time (UTC+8), in YYYY-MM-DD format.",
+            "in": "query",
+            "name": "date",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "type": "string"
+            },
+            "x-sdk-python-name": "date"
+          },
+          {
+            "description": "One geographic scope.",
+            "in": "query",
+            "name": "regionScope",
+            "required": true,
+            "schema": {
+              "enum": [
+                "NATIONAL",
+                "PROVINCE",
+                "CITY"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "region_scope"
+          },
+          {
+            "description": "The Chinese name of one province or city. Required for PROVINCE or CITY. Omit for NATIONAL.",
+            "in": "query",
+            "name": "regionName",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "region_name"
+          },
+          {
+            "description": "One device scope. ALL selects the combined PC and mobile index.",
+            "in": "query",
+            "name": "device",
+            "required": true,
+            "schema": {
+              "enum": [
+                "ALL",
+                "PC",
+                "MOBILE"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "device"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "properties": {
+                          "date": {
+                            "description": "Calendar date of the search index in China time (UTC+8).",
+                            "format": "date",
+                            "type": "string"
+                          },
+                          "device": {
+                            "description": "Device scope of the search index.",
+                            "enum": [
+                              "ALL",
+                              "PC",
+                              "MOBILE"
+                            ],
+                            "type": "string"
+                          },
+                          "keyword": {
+                            "description": "Keyword associated with this daily search index.",
+                            "type": "string"
+                          },
+                          "regionName": {
+                            "description": "Chinese province or city name, or null for national data.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "regionScope": {
+                            "description": "Geographic scope of the search index.",
+                            "enum": [
+                              "NATIONAL",
+                              "PROVINCE",
+                              "CITY"
+                            ],
+                            "type": "string"
+                          },
+                          "searchIndex": {
+                            "description": "Daily Baidu Search Index, or null when no index value is available.",
+                            "format": "int64",
+                            "minimum": 0,
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "device",
+                          "keyword",
+                          "regionName",
+                          "regionScope",
+                          "searchIndex"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Daily Keyword Search Index",
+        "tags": [
+          "Baidu Index"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "keyword-index-v1",
+        "x-endpoint-family": "baidu_index_get_keyword_index",
+        "x-highlights": [],
+        "x-order": "14801000",
+        "x-sdk-class-name": "BaiduIndexResource",
+        "x-sdk-method-name": "get_keyword_index_v1",
+        "x-sdk-resource": "baidu_index",
+        "x-search-aliases": [
+          "百度指数",
+          "百度搜索指数"
+        ]
+      }
+    },
+    "/api/baidu-tieba/hot-list/v1": {
+      "get": {
+        "description": "Retrieves topics ranked on Baidu Tieba's public Hot Discussion List, including displayed discussion popularity and original topic links. Use it to track trending forum discussions.",
+        "operationId": "getApiBaiduTiebaHotListV1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "properties": {
+                          "word_list": {
+                            "description": "Topics in the order displayed on Baidu Tieba's Hot Discussion List.",
+                            "items": {
+                              "properties": {
+                                "hot_value": {
+                                  "description": "Discussion popularity as displayed by Baidu Tieba, including the original unit when present.",
+                                  "type": "string"
+                                },
+                                "rank": {
+                                  "description": "Topic position on the list, starting at 1.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                },
+                                "url": {
+                                  "description": "Link to the original discussion topic on Baidu Tieba.",
+                                  "format": "uri",
+                                  "type": "string"
+                                },
+                                "word": {
+                                  "description": "Topic title as displayed by Baidu Tieba.",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "hot_value",
+                                "rank",
+                                "url",
+                                "word"
+                              ],
+                              "type": "object"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "word_list"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Hot List",
+        "tags": [
+          "Baidu Tieba"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "hot-list-v1",
+        "x-endpoint-family": "baidu_tieba_hot_list",
+        "x-highlights": [],
+        "x-order": "27501000",
+        "x-sdk-class-name": "BaiduTiebaResource",
+        "x-sdk-method-name": "hot_list_v1",
+        "x-sdk-resource": "baidu_tieba",
+        "x-search-aliases": [
+          "Tieba trending topics",
+          "百度贴吧热议榜",
+          "贴吧热榜"
+        ]
+      }
+    },
     "/api/beike/community/list/v1": {
       "get": {
         "deprecated": true,
@@ -141145,6 +141460,38 @@
       "x-platform-id": "beike"
     },
     {
+      "description": "Baidu Tieba hot discussion rankings for tracking popular topics across forums.",
+      "name": "Baidu Tieba",
+      "x-platform-aliases": [
+        "Baidu Tieba",
+        "Tieba",
+        "百度贴吧",
+        "贴吧"
+      ],
+      "x-platform-detection-aliases": [
+        "Baidu Tieba",
+        "Tieba",
+        "百度贴吧",
+        "贴吧"
+      ],
+      "x-platform-id": "baidu-tieba"
+    },
+    {
+      "description": "Daily Baidu Search Index by keyword, date, region, and device for search interest research.",
+      "name": "Baidu Index",
+      "x-platform-aliases": [
+        "Baidu Index",
+        "百度指数",
+        "百度搜索指数"
+      ],
+      "x-platform-detection-aliases": [
+        "Baidu Index",
+        "百度指数",
+        "百度搜索指数"
+      ],
+      "x-platform-id": "baidu-index"
+    },
+    {
       "description": "Amazon catalog data, reviews, best-seller rankings, and category listings for market research and enrichment.",
       "name": "Amazon",
       "x-platform-aliases": [
@@ -141175,5 +141522,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "fe0a3df7d55cfb0a"
+  "x-openapi-release-id": "66a7a888c3b548d7"
 }
