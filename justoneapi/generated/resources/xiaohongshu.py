@@ -222,6 +222,38 @@ class XiaohongshuResource(BaseResource):
             },
         )
 
+    def search_note_v6(
+        self,
+        *,
+        keyword: str,
+        page: int | None = 1,
+        sort_type: str | None = "general",
+        note_type: str | None = "ALL",
+        time_filter: str | None = "ALL",
+    ) -> ApiResponse[Any]:
+        """
+        Note Search
+
+        Searches Xiaohongshu (RedNote) notes by keyword with page-based pagination, sorting, note type, and publish time filters. Each note is returned inside a search result item.
+
+        Args:
+            keyword: Search keyword.
+            page: Page number, starting at 1.
+            sort_type: Sort order. The popularity_descending value sorts results by likes.  Available Values: - `general`: General - `popularity_descending`: Popularity Descending - `time_descending`: Time Descending - `comment_descending`: Comment Descending - `collect_descending`: Collect Descending
+            note_type: Note type filter.  Available Values: - `ALL`: No Limit - `VIDEO_NOTE`: Video Note - `NORMAL_NOTE`: Normal Note
+            time_filter: Publish time filter.  Available Values: - `ALL`: No Limit - `ONE_DAY`: Within one day - `ONE_WEEK`: Within one week - `HALF_YEAR`: Within half a year
+        """
+        return self._get(
+            "/api/xiaohongshu/search-note/v6",
+            {
+                "keyword": keyword,
+                "page": page,
+                "sortType": sort_type,
+                "noteType": note_type,
+                "timeFilter": time_filter,
+            },
+        )
+
     def search_user_v2(
         self,
         *,

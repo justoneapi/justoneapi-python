@@ -15139,6 +15139,272 @@
         ]
       }
     },
+    "/api/bilibili/get-video-sub-comment/v1": {
+      "get": {
+        "description": "Retrieves a page of replies to a top-level Bilibili video comment. Use it to read or analyze the discussion under a known comment.",
+        "operationId": "getApiBilibiliGetVideoSubCommentV1",
+        "parameters": [
+          {
+            "description": "Decimal Archive ID (AID) of the video.",
+            "in": "query",
+            "name": "aid",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "aid"
+          },
+          {
+            "description": "Decimal ID of the top-level comment. Use the rpid_str value from the video comments response.",
+            "in": "query",
+            "name": "commentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "comment_id"
+          },
+          {
+            "description": "Reply page number, starting from 1.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-sdk-python-name": "page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Bilibili response for one page of replies to a top-level video comment.",
+                        "properties": {
+                          "code": {
+                            "description": "Business status code reported by Bilibili.",
+                            "type": "integer"
+                          },
+                          "data": {
+                            "description": "The requested reply page and its top-level comment.",
+                            "properties": {
+                              "page": {
+                                "description": "Pagination information for the reply thread.",
+                                "properties": {
+                                  "count": {
+                                    "description": "Total number of replies reported for the thread.",
+                                    "type": "integer"
+                                  },
+                                  "num": {
+                                    "description": "Current page number.",
+                                    "type": "integer"
+                                  },
+                                  "size": {
+                                    "description": "Page size reported by Bilibili.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "replies": {
+                                "description": "Replies returned on the current page.",
+                                "items": {
+                                  "description": "A reply in the requested comment thread.",
+                                  "properties": {
+                                    "content": {
+                                      "description": "Comment content.",
+                                      "properties": {
+                                        "message": {
+                                          "description": "Text of the comment.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "ctime": {
+                                      "description": "Reply creation time as a Unix timestamp in seconds.",
+                                      "type": "integer"
+                                    },
+                                    "like": {
+                                      "description": "Number of likes on the reply.",
+                                      "type": "integer"
+                                    },
+                                    "member": {
+                                      "description": "Public profile information for the reply author.",
+                                      "properties": {
+                                        "avatar": {
+                                          "description": "Avatar URL of the reply author.",
+                                          "type": "string"
+                                        },
+                                        "mid": {
+                                          "description": "Bilibili user ID of the reply author.",
+                                          "type": "string"
+                                        },
+                                        "uname": {
+                                          "description": "Display name of the reply author.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "oid": {
+                                      "description": "Numeric archive ID of the video.",
+                                      "type": "integer"
+                                    },
+                                    "parent": {
+                                      "description": "Numeric ID of the comment this reply addresses.",
+                                      "type": "integer"
+                                    },
+                                    "parent_str": {
+                                      "description": "Decimal string representation of the immediate parent comment ID.",
+                                      "type": "string"
+                                    },
+                                    "root": {
+                                      "description": "Numeric ID of the top-level comment.",
+                                      "type": "integer"
+                                    },
+                                    "root_str": {
+                                      "description": "Decimal string representation of the top-level comment ID.",
+                                      "type": "string"
+                                    },
+                                    "rpid": {
+                                      "description": "Numeric Bilibili comment ID.",
+                                      "type": "integer"
+                                    },
+                                    "rpid_str": {
+                                      "description": "Decimal string representation of the comment ID.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "root": {
+                                "description": "The top-level comment that owns the thread.",
+                                "properties": {
+                                  "content": {
+                                    "description": "Comment content.",
+                                    "properties": {
+                                      "message": {
+                                        "description": "Text of the comment.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "oid": {
+                                    "description": "Numeric archive ID of the video.",
+                                    "type": "integer"
+                                  },
+                                  "rcount": {
+                                    "description": "Reply count reported for this comment.",
+                                    "type": "integer"
+                                  },
+                                  "rpid": {
+                                    "description": "Numeric Bilibili comment ID.",
+                                    "type": "integer"
+                                  },
+                                  "rpid_str": {
+                                    "description": "Decimal string representation of the comment ID.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": [
+                                  "object",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "message": {
+                            "description": "Business status message reported by Bilibili.",
+                            "type": "string"
+                          },
+                          "ttl": {
+                            "description": "TTL value reported in the Bilibili response.",
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Comment Replies",
+        "tags": [
+          "Bilibili"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "comment-replies-v1",
+        "x-endpoint-family": "bilibili_get_video_sub_comment",
+        "x-highlights": [],
+        "x-order": 18001450,
+        "x-sdk-class-name": "BilibiliResource",
+        "x-sdk-method-name": "get_video_sub_comment_v1",
+        "x-sdk-resource": "bilibili",
+        "x-search-aliases": [
+          "Bilibili comment replies",
+          "Bilibili video subcomments",
+          "哔哩哔哩评论回复",
+          "B站楼中楼",
+          "B站子评论"
+        ]
+      }
+    },
     "/api/bilibili/hot-list/v1": {
       "get": {
         "description": "Retrieves the current sitewide video ranking shown on Bilibili's public ranking page. Use it to discover trending videos and plan content research.",
@@ -91355,6 +91621,186 @@
         ]
       }
     },
+    "/api/twitter/get-trends/v1": {
+      "get": {
+        "description": "Retrieves current X (Twitter) trending topics for a country, defaulting to the United States. Use it to discover popular topics in a market.",
+        "operationId": "getApiTwitterGetTrendsV1",
+        "parameters": [
+          {
+            "description": "Country whose trending topics to retrieve.\n\nAvailable Values:\n- `UnitedStates`: UnitedStates\n- `China`: China\n- `India`: India\n- `Japan`: Japan\n- `Russia`: Russia\n- `Germany`: Germany\n- `Indonesia`: Indonesia\n- `Brazil`: Brazil\n- `France`: France\n- `UnitedKingdom`: UnitedKingdom\n- `Turkey`: Turkey\n- `Italy`: Italy\n- `Mexico`: Mexico\n- `SouthKorea`: SouthKorea\n- `Canada`: Canada\n- `Spain`: Spain\n- `SaudiArabia`: SaudiArabia\n- `Egypt`: Egypt\n- `Australia`: Australia\n- `Poland`: Poland\n- `Iran`: Iran\n- `Pakistan`: Pakistan\n- `Vietnam`: Vietnam\n- `Nigeria`: Nigeria\n- `Bangladesh`: Bangladesh\n- `Netherlands`: Netherlands\n- `Argentina`: Argentina\n- `Philippines`: Philippines\n- `Malaysia`: Malaysia\n- `Colombia`: Colombia\n- `UniteArabEmirates`: United Arab Emirates\n- `Romania`: Romania\n- `Belgium`: Belgium\n- `Switzerland`: Switzerland\n- `Singapore`: Singapore\n- `Sweden`: Sweden\n- `Norway`: Norway\n- `Austria`: Austria\n- `Kazakhstan`: Kazakhstan\n- `Algeria`: Algeria\n- `Chile`: Chile\n- `Czechia`: Czechia\n- `Peru`: Peru\n- `Iraq`: Iraq\n- `Israel`: Israel\n- `Ukraine`: Ukraine\n- `Denmark`: Denmark\n- `Portugal`: Portugal\n- `Hungary`: Hungary\n- `Greece`: Greece\n- `Finland`: Finland\n- `NewZealand`: NewZealand\n- `Belarus`: Belarus\n- `Slovakia`: Slovakia\n- `Serbia`: Serbia\n- `Lithuania`: Lithuania\n- `Luxembourg`: Luxembourg\n- `Estonia`: Estonia",
+            "in": "query",
+            "name": "country",
+            "required": false,
+            "schema": {
+              "default": "UnitedStates",
+              "description": "Country for X (Twitter) trending topics",
+              "enum": [
+                "UnitedStates",
+                "China",
+                "India",
+                "Japan",
+                "Russia",
+                "Germany",
+                "Indonesia",
+                "Brazil",
+                "France",
+                "UnitedKingdom",
+                "Turkey",
+                "Italy",
+                "Mexico",
+                "SouthKorea",
+                "Canada",
+                "Spain",
+                "SaudiArabia",
+                "Egypt",
+                "Australia",
+                "Poland",
+                "Iran",
+                "Pakistan",
+                "Vietnam",
+                "Nigeria",
+                "Bangladesh",
+                "Netherlands",
+                "Argentina",
+                "Philippines",
+                "Malaysia",
+                "Colombia",
+                "UniteArabEmirates",
+                "Romania",
+                "Belgium",
+                "Switzerland",
+                "Singapore",
+                "Sweden",
+                "Norway",
+                "Austria",
+                "Kazakhstan",
+                "Algeria",
+                "Chile",
+                "Czechia",
+                "Peru",
+                "Iraq",
+                "Israel",
+                "Ukraine",
+                "Denmark",
+                "Portugal",
+                "Hungary",
+                "Greece",
+                "Finland",
+                "NewZealand",
+                "Belarus",
+                "Slovakia",
+                "Serbia",
+                "Lithuania",
+                "Luxembourg",
+                "Estonia"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "country"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Trending topics payload for the requested country.",
+                        "properties": {
+                          "trends": {
+                            "description": "Trending topics in the order returned for the selected country.",
+                            "items": {
+                              "properties": {
+                                "context": {
+                                  "description": "Display label for the trend, which can include a category.",
+                                  "type": "string"
+                                },
+                                "description": {
+                                  "description": "Additional description of the trend when supplied. May be null."
+                                },
+                                "name": {
+                                  "description": "Topic name or hashtag.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "trends"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Trending Topics",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "trending-topics-v1",
+        "x-endpoint-family": "twitter_get_trends",
+        "x-highlights": [],
+        "x-order": 31001400,
+        "x-sdk-class-name": "TwitterResource",
+        "x-sdk-method-name": "get_trends_v1",
+        "x-sdk-resource": "twitter",
+        "x-search-aliases": [
+          "X trending topics by country",
+          "Twitter regional trends API",
+          "X 推特地区热榜",
+          "推特热门话题"
+        ]
+      }
+    },
     "/api/twitter/get-user-detail/v1": {
       "get": {
         "description": "Retrieves an X (Twitter) user profile identified by its numeric Rest ID. Use it to review a known account before monitoring its posts or conducting creator and account research.",
@@ -117311,6 +117757,7 @@
                   "then": {
                     "properties": {
                       "data": {
+                        "description": "Follower history for the selected creator. The data may be null when access to the creator's data is denied.",
                         "properties": {
                           "fansNumInc": {
                             "description": "Summary follower-increase value returned for the selected request.",
@@ -117337,7 +117784,10 @@
                             "type": "array"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -117431,7 +117881,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "Audience distribution for the selected Pugongying creator. The returned lists can cover a subset of categories.",
+                        "description": "Audience distribution for the selected Pugongying creator. The returned lists can cover a subset of categories. The data may be null when access to the creator's data is denied.",
                         "properties": {
                           "ages": {
                             "description": "Follower distribution by age group.",
@@ -117547,7 +117997,10 @@
                             "type": "array"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -118101,7 +118554,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "One page of the creator's notes and the total count for the selected filters.",
+                        "description": "One page of the creator's notes and the total count for the selected filters. The data may be null when access to the creator's data is denied.",
                         "properties": {
                           "list": {
                             "description": "Notes on the current page in the returned order. This list may be empty.",
@@ -118166,7 +118619,10 @@
                             "type": "integer"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -118276,7 +118732,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "Pugongying summary for the selected daily or cooperation note mode. Cost, rate, and comparison fields preserve the values returned by Pugongying.",
+                        "description": "Pugongying summary for the selected daily or cooperation note mode. The data is null when Pugongying explicitly denies access to that creator's data. Cost, rate, and comparison fields preserve the values returned by Pugongying.",
                         "properties": {
                           "activeDayInLast7": {
                             "description": "Number of active days in the last seven days.",
@@ -118496,7 +118952,10 @@
                             "type": "number"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -118590,7 +119049,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "Aggregate follower counts, activity and purchasing metrics for the creator.",
+                        "description": "Aggregate follower counts, activity and purchasing metrics for the creator. The data may be null when access to the creator's data is denied.",
                         "properties": {
                           "activeFansBeyondRate": {
                             "description": "Reported comparison value for the active follower rate, returned as text. The benchmark scope and scale are unspecified.",
@@ -118653,7 +119112,10 @@
                             "type": "string"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -118812,7 +119274,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "Aggregated note performance for the selected creator, filters and reporting window.",
+                        "description": "Aggregated note performance for the selected creator, filters and reporting window. The data may be null when access to the creator's data is denied.",
                         "properties": {
                           "collectMedian": {
                             "description": "Median save count reported for the selected notes.",
@@ -119176,7 +119638,10 @@
                             "type": "integer"
                           }
                         },
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -131258,6 +131723,1537 @@
         ]
       }
     },
+    "/api/xiaohongshu/search-note/v6": {
+      "get": {
+        "description": "Searches Xiaohongshu (RedNote) notes by keyword with page-based pagination, sorting, note type, and publish time filters. Each note is returned inside a search result item.",
+        "operationId": "getApiXiaohongshuSearchNoteV6",
+        "parameters": [
+          {
+            "description": "Search keyword.",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "keyword"
+          },
+          {
+            "description": "Page number, starting at 1.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-sdk-python-name": "page"
+          },
+          {
+            "description": "Sort order. The popularity_descending value sorts results by likes.\n\nAvailable Values:\n- `general`: General\n- `popularity_descending`: Popularity Descending\n- `time_descending`: Time Descending\n- `comment_descending`: Comment Descending\n- `collect_descending`: Collect Descending",
+            "in": "query",
+            "name": "sortType",
+            "required": false,
+            "schema": {
+              "default": "general",
+              "description": "Xiaohongshu Search Note Sort",
+              "enum": [
+                "general",
+                "popularity_descending",
+                "time_descending",
+                "comment_descending",
+                "collect_descending"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "sort_type"
+          },
+          {
+            "description": "Note type filter.\n\nAvailable Values:\n- `ALL`: No Limit\n- `VIDEO_NOTE`: Video Note\n- `NORMAL_NOTE`: Normal Note",
+            "in": "query",
+            "name": "noteType",
+            "required": false,
+            "schema": {
+              "default": "ALL",
+              "description": "Xiaohongshu note type filter",
+              "enum": [
+                "ALL",
+                "VIDEO_NOTE",
+                "NORMAL_NOTE"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "note_type"
+          },
+          {
+            "description": "Publish time filter.\n\nAvailable Values:\n- `ALL`: No Limit\n- `ONE_DAY`: Within one day\n- `ONE_WEEK`: Within one week\n- `HALF_YEAR`: Within half a year",
+            "in": "query",
+            "name": "timeFilter",
+            "required": false,
+            "schema": {
+              "default": "ALL",
+              "description": "Xiaohongshu note publish time filter",
+              "enum": [
+                "ALL",
+                "ONE_DAY",
+                "ONE_WEEK",
+                "HALF_YEAR"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "time_filter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "One page of Xiaohongshu note search results.",
+                        "properties": {
+                          "ai_mode_enable": {
+                            "description": "Whether the response indicates that AI search mode is enabled.",
+                            "type": "boolean"
+                          },
+                          "is_broad_query": {
+                            "description": "Whether Xiaohongshu classifies the query as broad.",
+                            "type": "boolean"
+                          },
+                          "items": {
+                            "description": "Search results for the requested page.",
+                            "items": {
+                              "description": "A search result and its attached note, when present.",
+                              "properties": {
+                                "ads": {
+                                  "description": "Advertisement included in the search results.",
+                                  "properties": {
+                                    "ad_tag": {
+                                      "description": "Advertisement tag.",
+                                      "type": "string"
+                                    },
+                                    "ads_id": {
+                                      "description": "Advertisement identifier.",
+                                      "type": "string"
+                                    },
+                                    "biz_type": {
+                                      "description": "Advertisement business type label.",
+                                      "type": "string"
+                                    },
+                                    "model_type": {
+                                      "description": "Advertisement result type label.",
+                                      "type": "string"
+                                    },
+                                    "note": {
+                                      "description": "Note details attached to the advertisement.",
+                                      "properties": {
+                                        "at_user_list": {
+                                          "description": "Users mentioned in the note.",
+                                          "items": {
+                                            "description": "One mentioned user.",
+                                            "properties": {
+                                              "nickname": {
+                                                "description": "Display name of the mentioned user.",
+                                                "type": "string"
+                                              },
+                                              "user_id": {
+                                                "description": "ID of the mentioned user.",
+                                                "type": "string"
+                                              },
+                                              "user_oid": {
+                                                "description": "User OID returned for the mention.",
+                                                "type": "string"
+                                              }
+                                            },
+                                            "type": "object"
+                                          },
+                                          "type": "array"
+                                        },
+                                        "collected": {
+                                          "description": "Whether the note is marked as saved in the response.",
+                                          "type": "boolean"
+                                        },
+                                        "collected_count": {
+                                          "description": "Number of saves.",
+                                          "type": "integer"
+                                        },
+                                        "comments_count": {
+                                          "description": "Number of comments.",
+                                          "type": "integer"
+                                        },
+                                        "corner_tag_info": {
+                                          "description": "Corner tags for the note card.",
+                                          "items": {
+                                            "description": "One corner tag.",
+                                            "properties": {
+                                              "location": {
+                                                "description": "Numeric display location.",
+                                                "type": "integer"
+                                              },
+                                              "text": {
+                                                "description": "Display text.",
+                                                "type": "string"
+                                              },
+                                              "text_en": {
+                                                "description": "English display text.",
+                                                "type": "string"
+                                              },
+                                              "type": {
+                                                "description": "Tag type label.",
+                                                "type": "string"
+                                              }
+                                            },
+                                            "type": "object"
+                                          },
+                                          "type": "array"
+                                        },
+                                        "cover_image_index": {
+                                          "description": "Cover image index.",
+                                          "type": "integer"
+                                        },
+                                        "desc": {
+                                          "description": "Note description.",
+                                          "type": "string"
+                                        },
+                                        "has_music": {
+                                          "description": "Whether the note has music.",
+                                          "type": "boolean"
+                                        },
+                                        "id": {
+                                          "description": "Xiaohongshu note ID.",
+                                          "type": "string"
+                                        },
+                                        "images_list": {
+                                          "description": "Images or covers returned with the search result.",
+                                          "items": {
+                                            "description": "One image or cover.",
+                                            "properties": {
+                                              "fileid": {
+                                                "description": "Media file identifier.",
+                                                "type": "string"
+                                              },
+                                              "height": {
+                                                "description": "Image height in pixels.",
+                                                "type": "integer"
+                                              },
+                                              "need_load_original_image": {
+                                                "description": "Whether the original image requires an additional load.",
+                                                "type": "boolean"
+                                              },
+                                              "original": {
+                                                "description": "Original image URL, when populated.",
+                                                "type": "string"
+                                              },
+                                              "url": {
+                                                "description": "Image URL, when populated.",
+                                                "type": "string"
+                                              },
+                                              "url_size_large": {
+                                                "description": "URL for the large image.",
+                                                "type": "string"
+                                              },
+                                              "width": {
+                                                "description": "Image width in pixels.",
+                                                "type": "integer"
+                                              }
+                                            },
+                                            "type": "object"
+                                          },
+                                          "type": "array"
+                                        },
+                                        "interaction_area": {
+                                          "description": "Interaction display metadata.",
+                                          "properties": {
+                                            "status": {
+                                              "description": "Interaction display status.",
+                                              "type": "boolean"
+                                            },
+                                            "text": {
+                                              "description": "Text shown in the interaction area.",
+                                              "type": "string"
+                                            },
+                                            "type": {
+                                              "description": "Numeric interaction area type.",
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "last_update_time": {
+                                          "description": "Last update time as a Unix timestamp in seconds, when positive.",
+                                          "type": "integer"
+                                        },
+                                        "liked": {
+                                          "description": "Whether the note is marked as liked in the response.",
+                                          "type": "boolean"
+                                        },
+                                        "liked_count": {
+                                          "description": "Number of likes.",
+                                          "type": "integer"
+                                        },
+                                        "nice_count": {
+                                          "description": "Count of the Xiaohongshu nice reaction.",
+                                          "type": "integer"
+                                        },
+                                        "niced": {
+                                          "description": "Whether the note is marked with the Xiaohongshu nice reaction.",
+                                          "type": "boolean"
+                                        },
+                                        "note_attributes": {
+                                          "description": "Attribute labels returned for the note.",
+                                          "items": {
+                                            "type": "string"
+                                          },
+                                          "type": "array"
+                                        },
+                                        "result_from": {
+                                          "description": "Source label reported for this result.",
+                                          "type": "string"
+                                        },
+                                        "shared_count": {
+                                          "description": "Number of shares.",
+                                          "type": "integer"
+                                        },
+                                        "tag_info": {
+                                          "description": "Tag attached to the note.",
+                                          "properties": {
+                                            "title": {
+                                              "description": "Tag display title.",
+                                              "type": "string"
+                                            },
+                                            "type": {
+                                              "description": "Tag type label.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "timestamp": {
+                                          "description": "Note publication time as a Unix timestamp in seconds.",
+                                          "type": "integer"
+                                        },
+                                        "title": {
+                                          "description": "Note title.",
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "description": "Note type label, such as normal or video.",
+                                          "type": "string"
+                                        },
+                                        "update_time": {
+                                          "description": "Update time as a Unix timestamp in milliseconds.",
+                                          "type": "integer"
+                                        },
+                                        "user": {
+                                          "description": "Author information returned with the note.",
+                                          "properties": {
+                                            "images": {
+                                              "description": "Author's profile image URL.",
+                                              "type": "string"
+                                            },
+                                            "nickname": {
+                                              "description": "Author's display name.",
+                                              "type": "string"
+                                            },
+                                            "red_id": {
+                                              "description": "Author's Xiaohongshu account handle.",
+                                              "type": "string"
+                                            },
+                                            "red_official_verified": {
+                                              "description": "Whether the author is marked as officially verified.",
+                                              "type": "boolean"
+                                            },
+                                            "red_official_verify_type": {
+                                              "description": "Numeric official verification type.",
+                                              "type": "integer"
+                                            },
+                                            "show_red_official_verify_icon": {
+                                              "description": "Whether the official verification icon is displayed.",
+                                              "type": "boolean"
+                                            },
+                                            "userid": {
+                                              "description": "Xiaohongshu author ID.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "video_info_v2": {
+                                          "description": "Video details returned for a video note.",
+                                          "properties": {
+                                            "consumer": {
+                                              "description": "Video playback capability indicators.",
+                                              "properties": {
+                                                "can_super_resolution": {
+                                                  "description": "Whether the video is marked as eligible for super-resolution playback.",
+                                                  "type": "boolean"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "image": {
+                                              "description": "Video thumbnail metadata.",
+                                              "properties": {
+                                                "thumbnail": {
+                                                  "description": "Video thumbnail URL.",
+                                                  "type": "string"
+                                                },
+                                                "thumbnail_dim": {
+                                                  "description": "Thumbnail dimension text.",
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "media": {
+                                              "description": "Video media and playback metadata.",
+                                              "properties": {
+                                                "stream": {
+                                                  "description": "Available playback variants grouped by codec.",
+                                                  "properties": {
+                                                    "av1": {
+                                                      "description": "AV1 playback variants.",
+                                                      "type": "array"
+                                                    },
+                                                    "h264": {
+                                                      "description": "H.264 playback variants.",
+                                                      "items": {
+                                                        "description": "A playback stream for the media.",
+                                                        "properties": {
+                                                          "audio_bitrate": {
+                                                            "description": "Audio bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "audio_channels": {
+                                                            "description": "Number of audio channels.",
+                                                            "type": "integer"
+                                                          },
+                                                          "audio_codec": {
+                                                            "description": "Audio codec name.",
+                                                            "type": "string"
+                                                          },
+                                                          "audio_duration": {
+                                                            "description": "Audio track duration.",
+                                                            "type": "integer"
+                                                          },
+                                                          "avg_bitrate": {
+                                                            "description": "Average stream bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "backup_urls": {
+                                                            "description": "Alternative playback URLs.",
+                                                            "items": {
+                                                              "type": "string"
+                                                            },
+                                                            "type": "array"
+                                                          },
+                                                          "default_stream": {
+                                                            "description": "Numeric flag for the default stream.",
+                                                            "type": "integer"
+                                                          },
+                                                          "duration": {
+                                                            "description": "Stream duration reported by Xiaohongshu.",
+                                                            "type": "integer"
+                                                          },
+                                                          "format": {
+                                                            "description": "Stream container format.",
+                                                            "type": "string"
+                                                          },
+                                                          "fps": {
+                                                            "description": "Video frame rate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "hdr_type": {
+                                                            "description": "Numeric HDR type.",
+                                                            "type": "integer"
+                                                          },
+                                                          "height": {
+                                                            "description": "Video height in pixels.",
+                                                            "type": "integer"
+                                                          },
+                                                          "master_url": {
+                                                            "description": "Primary playback URL.",
+                                                            "type": "string"
+                                                          },
+                                                          "quality_type": {
+                                                            "description": "Video quality label.",
+                                                            "type": "string"
+                                                          },
+                                                          "rotate": {
+                                                            "description": "Video rotation value.",
+                                                            "type": "integer"
+                                                          },
+                                                          "size": {
+                                                            "description": "Stream file size.",
+                                                            "type": "integer"
+                                                          },
+                                                          "stream_desc": {
+                                                            "description": "Stream description.",
+                                                            "type": "string"
+                                                          },
+                                                          "stream_type": {
+                                                            "description": "Numeric stream type.",
+                                                            "type": "integer"
+                                                          },
+                                                          "video_bitrate": {
+                                                            "description": "Video bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "video_codec": {
+                                                            "description": "Video codec name.",
+                                                            "type": "string"
+                                                          },
+                                                          "video_duration": {
+                                                            "description": "Video track duration.",
+                                                            "type": "integer"
+                                                          },
+                                                          "width": {
+                                                            "description": "Video width in pixels.",
+                                                            "type": "integer"
+                                                          }
+                                                        },
+                                                        "type": "object"
+                                                      },
+                                                      "type": "array"
+                                                    },
+                                                    "h265": {
+                                                      "description": "H.265 playback variants.",
+                                                      "items": {
+                                                        "description": "A playback stream for the media.",
+                                                        "properties": {
+                                                          "audio_bitrate": {
+                                                            "description": "Audio bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "audio_channels": {
+                                                            "description": "Number of audio channels.",
+                                                            "type": "integer"
+                                                          },
+                                                          "audio_codec": {
+                                                            "description": "Audio codec name.",
+                                                            "type": "string"
+                                                          },
+                                                          "audio_duration": {
+                                                            "description": "Audio track duration.",
+                                                            "type": "integer"
+                                                          },
+                                                          "avg_bitrate": {
+                                                            "description": "Average stream bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "backup_urls": {
+                                                            "description": "Alternative playback URLs.",
+                                                            "items": {
+                                                              "type": "string"
+                                                            },
+                                                            "type": "array"
+                                                          },
+                                                          "default_stream": {
+                                                            "description": "Numeric flag for the default stream.",
+                                                            "type": "integer"
+                                                          },
+                                                          "duration": {
+                                                            "description": "Stream duration reported by Xiaohongshu.",
+                                                            "type": "integer"
+                                                          },
+                                                          "format": {
+                                                            "description": "Stream container format.",
+                                                            "type": "string"
+                                                          },
+                                                          "fps": {
+                                                            "description": "Video frame rate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "hdr_type": {
+                                                            "description": "Numeric HDR type.",
+                                                            "type": "integer"
+                                                          },
+                                                          "height": {
+                                                            "description": "Video height in pixels.",
+                                                            "type": "integer"
+                                                          },
+                                                          "master_url": {
+                                                            "description": "Primary playback URL.",
+                                                            "type": "string"
+                                                          },
+                                                          "quality_type": {
+                                                            "description": "Video quality label.",
+                                                            "type": "string"
+                                                          },
+                                                          "rotate": {
+                                                            "description": "Video rotation value.",
+                                                            "type": "integer"
+                                                          },
+                                                          "size": {
+                                                            "description": "Stream file size.",
+                                                            "type": "integer"
+                                                          },
+                                                          "stream_desc": {
+                                                            "description": "Stream description.",
+                                                            "type": "string"
+                                                          },
+                                                          "stream_type": {
+                                                            "description": "Numeric stream type.",
+                                                            "type": "integer"
+                                                          },
+                                                          "video_bitrate": {
+                                                            "description": "Video bitrate.",
+                                                            "type": "integer"
+                                                          },
+                                                          "video_codec": {
+                                                            "description": "Video codec name.",
+                                                            "type": "string"
+                                                          },
+                                                          "video_duration": {
+                                                            "description": "Video track duration.",
+                                                            "type": "integer"
+                                                          },
+                                                          "width": {
+                                                            "description": "Video width in pixels.",
+                                                            "type": "integer"
+                                                          }
+                                                        },
+                                                        "type": "object"
+                                                      },
+                                                      "type": "array"
+                                                    },
+                                                    "h266": {
+                                                      "description": "H.266 playback variants.",
+                                                      "type": "array"
+                                                    }
+                                                  },
+                                                  "type": "object"
+                                                },
+                                                "video": {
+                                                  "description": "Video metadata.",
+                                                  "properties": {
+                                                    "drm_type": {
+                                                      "description": "Numeric DRM type.",
+                                                      "type": "integer"
+                                                    },
+                                                    "duration": {
+                                                      "description": "Video duration reported by Xiaohongshu.",
+                                                      "type": "integer"
+                                                    },
+                                                    "hdr_type": {
+                                                      "description": "Numeric HDR type.",
+                                                      "type": "integer"
+                                                    },
+                                                    "height": {
+                                                      "description": "Video height in pixels.",
+                                                      "type": "integer"
+                                                    },
+                                                    "md5": {
+                                                      "description": "MD5 value returned for the video.",
+                                                      "type": "string"
+                                                    },
+                                                    "stream_types": {
+                                                      "description": "Numeric stream types available for the video.",
+                                                      "items": {
+                                                        "type": "integer"
+                                                      },
+                                                      "type": "array"
+                                                    },
+                                                    "width": {
+                                                      "description": "Video width in pixels.",
+                                                      "type": "integer"
+                                                    }
+                                                  },
+                                                  "type": "object"
+                                                },
+                                                "video_id": {
+                                                  "description": "Media video identifier.",
+                                                  "type": "integer"
+                                                }
+                                              },
+                                              "type": "object"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "xsec_token": {
+                                          "description": "Xiaohongshu token associated with the note.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "show_tag": {
+                                      "description": "Whether the advertisement tag is displayed.",
+                                      "type": "boolean"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "model_type": {
+                                  "description": "Result type label.",
+                                  "type": "string"
+                                },
+                                "note": {
+                                  "description": "Note details attached to a search result.",
+                                  "properties": {
+                                    "abstract_show": {
+                                      "description": "Summary text shown for the note.",
+                                      "type": "string"
+                                    },
+                                    "at_user_list": {
+                                      "description": "Users mentioned in the note.",
+                                      "items": {
+                                        "description": "One mentioned user.",
+                                        "properties": {
+                                          "nickname": {
+                                            "description": "Display name of the mentioned user.",
+                                            "type": "string"
+                                          },
+                                          "user_id": {
+                                            "description": "ID of the mentioned user.",
+                                            "type": "string"
+                                          },
+                                          "user_oid": {
+                                            "description": "User OID returned for the mention.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "collected": {
+                                      "description": "Whether the note is marked as saved in the response.",
+                                      "type": "boolean"
+                                    },
+                                    "collected_count": {
+                                      "description": "Number of saves.",
+                                      "type": "integer"
+                                    },
+                                    "comments_count": {
+                                      "description": "Number of comments.",
+                                      "type": "integer"
+                                    },
+                                    "corner_tag_info": {
+                                      "description": "Corner tags for the note card.",
+                                      "items": {
+                                        "description": "One corner tag.",
+                                        "properties": {
+                                          "icon": {
+                                            "description": "Icon value returned for display.",
+                                            "type": "string"
+                                          },
+                                          "location": {
+                                            "description": "Numeric display location.",
+                                            "type": "integer"
+                                          },
+                                          "poi_id": {
+                                            "description": "Point-of-interest identifier.",
+                                            "type": "string"
+                                          },
+                                          "style": {
+                                            "description": "Numeric display style.",
+                                            "type": "integer"
+                                          },
+                                          "text": {
+                                            "description": "Display text.",
+                                            "type": "string"
+                                          },
+                                          "text_en": {
+                                            "description": "English display text.",
+                                            "type": "string"
+                                          },
+                                          "type": {
+                                            "description": "Tag type label.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "cover_image_index": {
+                                      "description": "Cover image index.",
+                                      "type": "integer"
+                                    },
+                                    "desc": {
+                                      "description": "Note description.",
+                                      "type": "string"
+                                    },
+                                    "extract_text_enabled": {
+                                      "description": "Numeric flag for text extraction.",
+                                      "type": "integer"
+                                    },
+                                    "geo_info": {
+                                      "description": "Location display information.",
+                                      "properties": {
+                                        "distance": {
+                                          "description": "Distance display text.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "has_music": {
+                                      "description": "Whether the note has music.",
+                                      "type": "boolean"
+                                    },
+                                    "id": {
+                                      "description": "Xiaohongshu note ID.",
+                                      "type": "string"
+                                    },
+                                    "images_list": {
+                                      "description": "Images or covers returned with the search result.",
+                                      "items": {
+                                        "description": "One image or cover.",
+                                        "properties": {
+                                          "fileid": {
+                                            "description": "Media file identifier.",
+                                            "type": "string"
+                                          },
+                                          "height": {
+                                            "description": "Image height in pixels.",
+                                            "type": "integer"
+                                          },
+                                          "live_photo": {
+                                            "description": "Motion content attached to a Live Photo.",
+                                            "properties": {
+                                              "media": {
+                                                "description": "Live Photo motion media.",
+                                                "properties": {
+                                                  "stream": {
+                                                    "description": "Available playback variants grouped by codec.",
+                                                    "properties": {
+                                                      "av1": {
+                                                        "description": "AV1 playback variants.",
+                                                        "type": "array"
+                                                      },
+                                                      "h264": {
+                                                        "description": "H.264 playback variants.",
+                                                        "items": {
+                                                          "description": "A playback stream for the media.",
+                                                          "properties": {
+                                                            "audio_bitrate": {
+                                                              "description": "Audio bitrate.",
+                                                              "type": "integer"
+                                                            },
+                                                            "audio_channels": {
+                                                              "description": "Number of audio channels.",
+                                                              "type": "integer"
+                                                            },
+                                                            "audio_codec": {
+                                                              "description": "Audio codec name.",
+                                                              "type": "string"
+                                                            },
+                                                            "audio_duration": {
+                                                              "description": "Audio track duration.",
+                                                              "type": "integer"
+                                                            },
+                                                            "avg_bitrate": {
+                                                              "description": "Average stream bitrate.",
+                                                              "type": "integer"
+                                                            },
+                                                            "backup_urls": {
+                                                              "description": "Alternative playback URLs.",
+                                                              "items": {
+                                                                "type": "string"
+                                                              },
+                                                              "type": "array"
+                                                            },
+                                                            "default_stream": {
+                                                              "description": "Numeric flag for the default stream.",
+                                                              "type": "integer"
+                                                            },
+                                                            "duration": {
+                                                              "description": "Stream duration reported by Xiaohongshu.",
+                                                              "type": "integer"
+                                                            },
+                                                            "format": {
+                                                              "description": "Stream container format.",
+                                                              "type": "string"
+                                                            },
+                                                            "fps": {
+                                                              "description": "Video frame rate.",
+                                                              "type": "integer"
+                                                            },
+                                                            "hdrType": {
+                                                              "description": "Numeric HDR type.",
+                                                              "type": "integer"
+                                                            },
+                                                            "height": {
+                                                              "description": "Video height in pixels.",
+                                                              "type": "integer"
+                                                            },
+                                                            "master_url": {
+                                                              "description": "Primary playback URL.",
+                                                              "type": "string"
+                                                            },
+                                                            "quality_type": {
+                                                              "description": "Video quality label.",
+                                                              "type": "string"
+                                                            },
+                                                            "rotate": {
+                                                              "description": "Video rotation value.",
+                                                              "type": "integer"
+                                                            },
+                                                            "size": {
+                                                              "description": "Stream file size.",
+                                                              "type": "integer"
+                                                            },
+                                                            "stream_desc": {
+                                                              "description": "Stream description.",
+                                                              "type": "string"
+                                                            },
+                                                            "stream_type": {
+                                                              "description": "Numeric stream type.",
+                                                              "type": "integer"
+                                                            },
+                                                            "video_bitrate": {
+                                                              "description": "Video bitrate.",
+                                                              "type": "integer"
+                                                            },
+                                                            "video_codec": {
+                                                              "description": "Video codec name.",
+                                                              "type": "string"
+                                                            },
+                                                            "video_duration": {
+                                                              "description": "Video track duration.",
+                                                              "type": "integer"
+                                                            },
+                                                            "width": {
+                                                              "description": "Video width in pixels.",
+                                                              "type": "integer"
+                                                            }
+                                                          },
+                                                          "type": "object"
+                                                        },
+                                                        "type": "array"
+                                                      },
+                                                      "h265": {
+                                                        "description": "H.265 playback variants.",
+                                                        "type": "array"
+                                                      },
+                                                      "h266": {
+                                                        "description": "H.266 playback variants.",
+                                                        "type": "array"
+                                                      }
+                                                    },
+                                                    "type": "object"
+                                                  },
+                                                  "video": {
+                                                    "description": "Video metadata.",
+                                                    "properties": {
+                                                      "drm_type": {
+                                                        "description": "Numeric DRM type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "duration": {
+                                                        "description": "Video duration reported by Xiaohongshu.",
+                                                        "type": "integer"
+                                                      },
+                                                      "hdr_type": {
+                                                        "description": "Numeric HDR type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "height": {
+                                                        "description": "Video height in pixels.",
+                                                        "type": "integer"
+                                                      },
+                                                      "md5": {
+                                                        "description": "MD5 value returned for the video.",
+                                                        "type": "string"
+                                                      },
+                                                      "stream_types": {
+                                                        "description": "Numeric stream types available for the video.",
+                                                        "items": {
+                                                          "type": "integer"
+                                                        },
+                                                        "type": "array"
+                                                      },
+                                                      "width": {
+                                                        "description": "Video width in pixels.",
+                                                        "type": "integer"
+                                                      }
+                                                    },
+                                                    "type": "object"
+                                                  },
+                                                  "video_id": {
+                                                    "description": "Media video identifier.",
+                                                    "type": "integer"
+                                                  }
+                                                },
+                                                "type": "object"
+                                              }
+                                            },
+                                            "type": "object"
+                                          },
+                                          "live_photo_file_id": {
+                                            "description": "Live Photo file identifier.",
+                                            "type": "string"
+                                          },
+                                          "need_load_original_image": {
+                                            "description": "Whether the original image requires an additional load.",
+                                            "type": "boolean"
+                                          },
+                                          "original": {
+                                            "description": "Original image URL, when populated.",
+                                            "type": "string"
+                                          },
+                                          "url": {
+                                            "description": "Image URL, when populated.",
+                                            "type": "string"
+                                          },
+                                          "url_size_large": {
+                                            "description": "URL for the large image.",
+                                            "type": "string"
+                                          },
+                                          "width": {
+                                            "description": "Image width in pixels.",
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "interaction_area": {
+                                      "description": "Interaction display metadata.",
+                                      "properties": {
+                                        "status": {
+                                          "description": "Interaction display status.",
+                                          "type": "boolean"
+                                        },
+                                        "text": {
+                                          "description": "Text shown in the interaction area.",
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "description": "Numeric interaction area type.",
+                                          "type": "integer"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "last_update_time": {
+                                      "description": "Last update time as a Unix timestamp in seconds, when positive.",
+                                      "type": "integer"
+                                    },
+                                    "liked": {
+                                      "description": "Whether the note is marked as liked in the response.",
+                                      "type": "boolean"
+                                    },
+                                    "liked_count": {
+                                      "description": "Number of likes.",
+                                      "type": "integer"
+                                    },
+                                    "nice_count": {
+                                      "description": "Count of the Xiaohongshu nice reaction.",
+                                      "type": "integer"
+                                    },
+                                    "niced": {
+                                      "description": "Whether the note is marked with the Xiaohongshu nice reaction.",
+                                      "type": "boolean"
+                                    },
+                                    "note_attributes": {
+                                      "description": "Attribute labels returned for the note.",
+                                      "items": {
+                                        "type": "string"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "result_from": {
+                                      "description": "Source label reported for this result.",
+                                      "type": "string"
+                                    },
+                                    "shared_count": {
+                                      "description": "Number of shares.",
+                                      "type": "integer"
+                                    },
+                                    "tag_info": {
+                                      "description": "Tag attached to the note.",
+                                      "properties": {
+                                        "title": {
+                                          "description": "Tag display title.",
+                                          "type": "string"
+                                        },
+                                        "type": {
+                                          "description": "Tag type label.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "timestamp": {
+                                      "description": "Note publication time as a Unix timestamp in seconds.",
+                                      "type": "integer"
+                                    },
+                                    "title": {
+                                      "description": "Note title.",
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "description": "Note type label, such as normal or video.",
+                                      "type": "string"
+                                    },
+                                    "update_time": {
+                                      "description": "Update time as a Unix timestamp in milliseconds.",
+                                      "type": "integer"
+                                    },
+                                    "user": {
+                                      "description": "Author information returned with the note.",
+                                      "properties": {
+                                        "followed": {
+                                          "description": "Whether the author is marked as followed in the response.",
+                                          "type": "boolean"
+                                        },
+                                        "images": {
+                                          "description": "Author's profile image URL.",
+                                          "type": "string"
+                                        },
+                                        "nickname": {
+                                          "description": "Author's display name.",
+                                          "type": "string"
+                                        },
+                                        "red_id": {
+                                          "description": "Author's Xiaohongshu account handle.",
+                                          "type": "string"
+                                        },
+                                        "red_official_verified": {
+                                          "description": "Whether the author is marked as officially verified.",
+                                          "type": "boolean"
+                                        },
+                                        "red_official_verify_type": {
+                                          "description": "Numeric official verification type.",
+                                          "type": "integer"
+                                        },
+                                        "show_red_official_verify_icon": {
+                                          "description": "Whether the official verification icon is displayed.",
+                                          "type": "boolean"
+                                        },
+                                        "userid": {
+                                          "description": "Xiaohongshu author ID.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "video_duration": {
+                                      "description": "Video duration text.",
+                                      "type": "string"
+                                    },
+                                    "video_info_v2": {
+                                      "description": "Video details returned for a video note.",
+                                      "properties": {
+                                        "consumer": {
+                                          "description": "Video playback capability indicators.",
+                                          "properties": {
+                                            "can_super_resolution": {
+                                              "description": "Whether the video is marked as eligible for super-resolution playback.",
+                                              "type": "boolean"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "image": {
+                                          "description": "Video thumbnail metadata.",
+                                          "properties": {
+                                            "first_frame": {
+                                              "description": "URL for the first video frame.",
+                                              "type": "string"
+                                            },
+                                            "thumbnail": {
+                                              "description": "Video thumbnail URL.",
+                                              "type": "string"
+                                            },
+                                            "thumbnail_dim": {
+                                              "description": "Thumbnail dimension text.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "media": {
+                                          "description": "Video media and playback metadata.",
+                                          "properties": {
+                                            "stream": {
+                                              "description": "Available playback variants grouped by codec.",
+                                              "properties": {
+                                                "av1": {
+                                                  "description": "AV1 playback variants.",
+                                                  "type": "array"
+                                                },
+                                                "h264": {
+                                                  "description": "H.264 playback variants.",
+                                                  "items": {
+                                                    "description": "A playback stream for the media.",
+                                                    "properties": {
+                                                      "audio_bitrate": {
+                                                        "description": "Audio bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "audio_channels": {
+                                                        "description": "Number of audio channels.",
+                                                        "type": "integer"
+                                                      },
+                                                      "audio_codec": {
+                                                        "description": "Audio codec name.",
+                                                        "type": "string"
+                                                      },
+                                                      "audio_duration": {
+                                                        "description": "Audio track duration.",
+                                                        "type": "integer"
+                                                      },
+                                                      "avg_bitrate": {
+                                                        "description": "Average stream bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "backup_urls": {
+                                                        "description": "Alternative playback URLs.",
+                                                        "items": {
+                                                          "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                      },
+                                                      "default_stream": {
+                                                        "description": "Numeric flag for the default stream.",
+                                                        "type": "integer"
+                                                      },
+                                                      "duration": {
+                                                        "description": "Stream duration reported by Xiaohongshu.",
+                                                        "type": "integer"
+                                                      },
+                                                      "format": {
+                                                        "description": "Stream container format.",
+                                                        "type": "string"
+                                                      },
+                                                      "fps": {
+                                                        "description": "Video frame rate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "hdr_type": {
+                                                        "description": "Numeric HDR type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "height": {
+                                                        "description": "Video height in pixels.",
+                                                        "type": "integer"
+                                                      },
+                                                      "master_url": {
+                                                        "description": "Primary playback URL.",
+                                                        "type": "string"
+                                                      },
+                                                      "quality_type": {
+                                                        "description": "Video quality label.",
+                                                        "type": "string"
+                                                      },
+                                                      "rotate": {
+                                                        "description": "Video rotation value.",
+                                                        "type": "integer"
+                                                      },
+                                                      "size": {
+                                                        "description": "Stream file size.",
+                                                        "type": "integer"
+                                                      },
+                                                      "stream_desc": {
+                                                        "description": "Stream description.",
+                                                        "type": "string"
+                                                      },
+                                                      "stream_type": {
+                                                        "description": "Numeric stream type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "video_bitrate": {
+                                                        "description": "Video bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "video_codec": {
+                                                        "description": "Video codec name.",
+                                                        "type": "string"
+                                                      },
+                                                      "video_duration": {
+                                                        "description": "Video track duration.",
+                                                        "type": "integer"
+                                                      },
+                                                      "width": {
+                                                        "description": "Video width in pixels.",
+                                                        "type": "integer"
+                                                      }
+                                                    },
+                                                    "type": "object"
+                                                  },
+                                                  "type": "array"
+                                                },
+                                                "h265": {
+                                                  "description": "H.265 playback variants.",
+                                                  "items": {
+                                                    "description": "A playback stream for the media.",
+                                                    "properties": {
+                                                      "audio_bitrate": {
+                                                        "description": "Audio bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "audio_channels": {
+                                                        "description": "Number of audio channels.",
+                                                        "type": "integer"
+                                                      },
+                                                      "audio_codec": {
+                                                        "description": "Audio codec name.",
+                                                        "type": "string"
+                                                      },
+                                                      "audio_duration": {
+                                                        "description": "Audio track duration.",
+                                                        "type": "integer"
+                                                      },
+                                                      "avg_bitrate": {
+                                                        "description": "Average stream bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "backup_urls": {
+                                                        "description": "Alternative playback URLs.",
+                                                        "items": {
+                                                          "type": "string"
+                                                        },
+                                                        "type": "array"
+                                                      },
+                                                      "default_stream": {
+                                                        "description": "Numeric flag for the default stream.",
+                                                        "type": "integer"
+                                                      },
+                                                      "duration": {
+                                                        "description": "Stream duration reported by Xiaohongshu.",
+                                                        "type": "integer"
+                                                      },
+                                                      "format": {
+                                                        "description": "Stream container format.",
+                                                        "type": "string"
+                                                      },
+                                                      "fps": {
+                                                        "description": "Video frame rate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "hdr_type": {
+                                                        "description": "Numeric HDR type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "height": {
+                                                        "description": "Video height in pixels.",
+                                                        "type": "integer"
+                                                      },
+                                                      "master_url": {
+                                                        "description": "Primary playback URL.",
+                                                        "type": "string"
+                                                      },
+                                                      "quality_type": {
+                                                        "description": "Video quality label.",
+                                                        "type": "string"
+                                                      },
+                                                      "rotate": {
+                                                        "description": "Video rotation value.",
+                                                        "type": "integer"
+                                                      },
+                                                      "size": {
+                                                        "description": "Stream file size.",
+                                                        "type": "integer"
+                                                      },
+                                                      "stream_desc": {
+                                                        "description": "Stream description.",
+                                                        "type": "string"
+                                                      },
+                                                      "stream_type": {
+                                                        "description": "Numeric stream type.",
+                                                        "type": "integer"
+                                                      },
+                                                      "video_bitrate": {
+                                                        "description": "Video bitrate.",
+                                                        "type": "integer"
+                                                      },
+                                                      "video_codec": {
+                                                        "description": "Video codec name.",
+                                                        "type": "string"
+                                                      },
+                                                      "video_duration": {
+                                                        "description": "Video track duration.",
+                                                        "type": "integer"
+                                                      },
+                                                      "width": {
+                                                        "description": "Video width in pixels.",
+                                                        "type": "integer"
+                                                      }
+                                                    },
+                                                    "type": "object"
+                                                  },
+                                                  "type": "array"
+                                                },
+                                                "h266": {
+                                                  "description": "H.266 playback variants.",
+                                                  "type": "array"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "video": {
+                                              "description": "Video metadata.",
+                                              "properties": {
+                                                "drm_type": {
+                                                  "description": "Numeric DRM type.",
+                                                  "type": "integer"
+                                                },
+                                                "duration": {
+                                                  "description": "Video duration reported by Xiaohongshu.",
+                                                  "type": "integer"
+                                                },
+                                                "hdr_type": {
+                                                  "description": "Numeric HDR type.",
+                                                  "type": "integer"
+                                                },
+                                                "height": {
+                                                  "description": "Video height in pixels.",
+                                                  "type": "integer"
+                                                },
+                                                "md5": {
+                                                  "description": "MD5 value returned for the video.",
+                                                  "type": "string"
+                                                },
+                                                "stream_types": {
+                                                  "description": "Numeric stream types available for the video.",
+                                                  "items": {
+                                                    "type": "integer"
+                                                  },
+                                                  "type": "array"
+                                                },
+                                                "width": {
+                                                  "description": "Video width in pixels.",
+                                                  "type": "integer"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "video_id": {
+                                              "description": "Media video identifier.",
+                                              "type": "integer"
+                                            }
+                                          },
+                                          "type": "object"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "video_preview_type": {
+                                      "description": "Video preview type.",
+                                      "type": "string"
+                                    },
+                                    "xsec_token": {
+                                      "description": "Xiaohongshu token associated with the note.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "query_intent": {
+                            "description": "Search intent indicators returned by Xiaohongshu.",
+                            "properties": {
+                              "goodsIntent": {
+                                "description": "Numeric product search intent.",
+                                "type": "integer"
+                              },
+                              "low_supply_intent": {
+                                "description": "Whether the query is marked as having low supply intent.",
+                                "type": "boolean"
+                              },
+                              "search_ask_intent": {
+                                "description": "Whether the query is marked as a question.",
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "query_type": {
+                            "description": "Numeric search query type.",
+                            "type": "integer"
+                          },
+                          "search_request_id": {
+                            "description": "Search request identifier reported by Xiaohongshu.",
+                            "type": "string"
+                          },
+                          "service_status": {
+                            "description": "Search service status reported by Xiaohongshu.",
+                            "type": "string"
+                          },
+                          "show_single_col": {
+                            "description": "Whether results are marked for single-column display.",
+                            "type": "boolean"
+                          },
+                          "taxonomy1": {
+                            "description": "Top-level query category returned by Xiaohongshu.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Note Search",
+        "tags": [
+          "Xiaohongshu (RedNote)"
+        ],
+        "x-api-version": "v6",
+        "x-docs-slug": "note-search-v6",
+        "x-endpoint-family": "xiaohongshu_search_note",
+        "x-highlights": [],
+        "x-order": "12001130",
+        "x-sdk-class-name": "XiaohongshuResource",
+        "x-sdk-method-name": "search_note_v6",
+        "x-sdk-resource": "xiaohongshu"
+      }
+    },
     "/api/xiaohongshu/search-recommend/v1": {
       "get": {
         "description": "Returns Xiaohongshu (RedNote) search keyword suggestions for a submitted seed term. Use it to expand query sets, refine content-research searches, and plan SEO or programmatic SEO keyword coverage.",
@@ -142421,5 +144417,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "eb383ef922d8bcd2"
+  "x-openapi-release-id": "f33c4ae211eba2fd"
 }

@@ -124,6 +124,32 @@ class BilibiliResource(BaseResource):
             },
         )
 
+    def get_video_sub_comment_v1(
+        self,
+        *,
+        aid: str,
+        comment_id: str,
+        page: int | None = 1,
+    ) -> ApiResponse[Any]:
+        """
+        Comment Replies
+
+        Retrieves a page of replies to a top-level Bilibili video comment. Use it to read or analyze the discussion under a known comment.
+
+        Args:
+            aid: Decimal Archive ID (AID) of the video.
+            comment_id: Decimal ID of the top-level comment. Use the rpid_str value from the video comments response.
+            page: Reply page number, starting from 1.
+        """
+        return self._get(
+            "/api/bilibili/get-video-sub-comment/v1",
+            {
+                "aid": aid,
+                "commentId": comment_id,
+                "page": page,
+            },
+        )
+
     def search_video_v2(
         self,
         *,

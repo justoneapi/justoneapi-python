@@ -120,3 +120,23 @@ class TwitterResource(BaseResource):
                 "tweetId": tweet_id,
             },
         )
+
+    def get_trends_v1(
+        self,
+        *,
+        country: str | None = "UnitedStates",
+    ) -> ApiResponse[Any]:
+        """
+        Trending Topics
+
+        Retrieves current X (Twitter) trending topics for a country, defaulting to the United States. Use it to discover popular topics in a market.
+
+        Args:
+            country: Country whose trending topics to retrieve.  Available Values: - `UnitedStates`: UnitedStates - `China`: China - `India`: India - `Japan`: Japan - `Russia`: Russia - `Germany`: Germany - `Indonesia`: Indonesia - `Brazil`: Brazil - `France`: France - `UnitedKingdom`: UnitedKingdom - `Turkey`: Turkey - `Italy`: Italy - `Mexico`: Mexico - `SouthKorea`: SouthKorea - `Canada`: Canada - `Spain`: Spain - `SaudiArabia`: SaudiArabia - `Egypt`: Egypt - `Australia`: Australia - `Poland`: Poland - `Iran`: Iran - `Pakistan`: Pakistan - `Vietnam`: Vietnam - `Nigeria`: Nigeria - `Bangladesh`: Bangladesh - `Netherlands`: Netherlands - `Argentina`: Argentina - `Philippines`: Philippines - `Malaysia`: Malaysia - `Colombia`: Colombia - `UniteArabEmirates`: United Arab Emirates - `Romania`: Romania - `Belgium`: Belgium - `Switzerland`: Switzerland - `Singapore`: Singapore - `Sweden`: Sweden - `Norway`: Norway - `Austria`: Austria - `Kazakhstan`: Kazakhstan - `Algeria`: Algeria - `Chile`: Chile - `Czechia`: Czechia - `Peru`: Peru - `Iraq`: Iraq - `Israel`: Israel - `Ukraine`: Ukraine - `Denmark`: Denmark - `Portugal`: Portugal - `Hungary`: Hungary - `Greece`: Greece - `Finland`: Finland - `NewZealand`: NewZealand - `Belarus`: Belarus - `Slovakia`: Slovakia - `Serbia`: Serbia - `Lithuania`: Lithuania - `Luxembourg`: Luxembourg - `Estonia`: Estonia
+        """
+        return self._get(
+            "/api/twitter/get-trends/v1",
+            {
+                "country": country,
+            },
+        )
