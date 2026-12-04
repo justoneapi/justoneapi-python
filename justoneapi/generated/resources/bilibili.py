@@ -103,21 +103,24 @@ class BilibiliResource(BaseResource):
         *,
         aid: str,
         cursor: str | None = None,
+        sort_by: str | None = "newest",
     ) -> ApiResponse[Any]:
         """
         Video Comments
 
-        Retrieves comments for a Bilibili video identified by AID, with optional cursor pagination. Use it to review audience discussion, continue through comment pages, or support comment moderation and analysis.
+        Retrieves comments for a Bilibili video identified by AID, with sorting by newest or popularity and optional cursor pagination. Use it to review audience discussion, continue through comment pages, or support comment moderation and analysis.
 
         Args:
             aid: Bilibili Archive ID (AID).
-            cursor: Pagination cursor.
+            cursor: Pagination cursor from the previous response for the same AID and sort order. Omit it to start at the first page when changing the sort order.
+            sort_by: Sort by newest comments or Bilibili popularity. Defaults to newest.  Available Values: - `newest`: Newest comments first. - `hot`: Comments ranked by Bilibili popularity.
         """
         return self._get(
             "/api/bilibili/get-video-comment/v2",
             {
                 "aid": aid,
                 "cursor": cursor,
+                "sortBy": sort_by,
             },
         )
 

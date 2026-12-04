@@ -292,6 +292,26 @@ class DouyinResource(BaseResource):
             },
         )
 
+    def get_video_view_count_v1(
+        self,
+        *,
+        item_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        Video View Count
+
+        Retrieves the reported play count and full report details for a Douyin (TikTok China) video by item ID. Use it to analyze the performance of a known video.
+
+        Args:
+            item_id: The unique video item ID on Douyin.
+        """
+        return self._get(
+            "/api/douyin/get-video-view-count/v1",
+            {
+                "itemId": item_id,
+            },
+        )
+
     def get_video_comment_v1(
         self,
         *,

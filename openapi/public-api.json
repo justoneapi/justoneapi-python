@@ -11714,7 +11714,7 @@
     },
     "/api/bilibili/get-video-comment/v2": {
       "get": {
-        "description": "Retrieves comments for a Bilibili video identified by AID, with optional cursor pagination. Use it to review audience discussion, continue through comment pages, or support comment moderation and analysis.",
+        "description": "Retrieves comments for a Bilibili video identified by AID, with sorting by newest or popularity and optional cursor pagination. Use it to review audience discussion, continue through comment pages, or support comment moderation and analysis.",
         "operationId": "getApiBilibiliGetVideoCommentV2",
         "parameters": [
           {
@@ -11736,11 +11736,26 @@
             }
           },
           {
-            "description": "Pagination cursor.",
+            "description": "Pagination cursor from the previous response for the same AID and sort order. Omit it to start at the first page when changing the sort order.",
             "in": "query",
             "name": "cursor",
             "required": false,
             "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort by newest comments or Bilibili popularity. Defaults to newest.\n\nAvailable Values:\n- `newest`: Newest comments first.\n- `hot`: Comments ranked by Bilibili popularity.",
+            "in": "query",
+            "name": "sortBy",
+            "required": false,
+            "schema": {
+              "default": "newest",
+              "description": "Bilibili video comment sort order.",
+              "enum": [
+                "newest",
+                "hot"
+              ],
               "type": "string"
             }
           }
@@ -11808,7 +11823,7 @@
                                     "description": "Continuation details for the next comment page.",
                                     "properties": {
                                       "next_offset": {
-                                        "description": "Opaque continuation value. When is_end is false and this value is available, pass it unchanged as cursor with the same aid.",
+                                        "description": "Opaque continuation value. When is_end is false and this value is available, pass it unchanged as cursor with the same aid and sortBy.",
                                         "type": "string"
                                       }
                                     },
@@ -16899,6 +16914,127 @@
         ]
       }
     },
+    "/api/douban/weekly-reputation-chart/v1": {
+      "get": {
+        "description": "Retrieves Douban's current weekly movie reputation chart, including the displayed update date and ranked movie links. Use it to track weekly movie recommendations.",
+        "operationId": "getApiDoubanWeeklyReputationChartV1",
+        "parameters": [
+          {
+            "description": "Access token for this API service.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "properties": {
+                          "items": {
+                            "description": "Movies in the order displayed on Douban's weekly reputation chart.",
+                            "items": {
+                              "properties": {
+                                "rank": {
+                                  "description": "Displayed chart position, starting at 1.",
+                                  "minimum": 1,
+                                  "type": "integer"
+                                },
+                                "title": {
+                                  "description": "Movie title as displayed on the chart.",
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "description": "Link to the movie's detail page on Douban.",
+                                  "format": "uri",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "rank",
+                                "title",
+                                "url"
+                              ],
+                              "type": "object"
+                            },
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "update_date": {
+                            "description": "Update date displayed on the chart as a month and day without a year.",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "items",
+                          "update_date"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Weekly Reputation Chart",
+        "tags": [
+          "Douban Movie"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "weekly-reputation-chart-v1",
+        "x-endpoint-family": "douban_weekly_reputation_chart",
+        "x-highlights": [],
+        "x-order": "21001250",
+        "x-search-aliases": [
+          "Douban weekly movie reputation ranking",
+          "豆瓣一周口碑榜",
+          "豆瓣电影口碑榜"
+        ]
+      }
+    },
     "/api/douyin-ec/get-item-comments/v1": {
       "get": {
         "description": "Retrieves paginated customer comments for a Douyin E-commerce product by item ID. Use it to review product feedback for a known marketplace item.",
@@ -20309,7 +20445,8 @@
     },
     "/api/douyin-index/get-realtime-hotspots/v1": {
       "get": {
-        "description": "Retrieves the current hotspot lists from Douyin Index in Creator Center. Use it to monitor trending topics and plan timely content.",
+        "deprecated": true,
+        "description": "This Douyin Index endpoint is retired. Use GET /api/douyin/hot-list/v1 for the public Douyin hot topics ranking.",
         "operationId": "getApiDouyinIndexGetRealtimeHotspotsV1",
         "parameters": [
           {
@@ -20442,6 +20579,7 @@
           "Douyin Index"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "realtime-hotspots-v1",
         "x-endpoint-family": "douyin_index_get_realtime_hotspots",
         "x-highlights": [],
@@ -35225,6 +35363,283 @@
           "抖音评论回复",
           "抖音二级评论",
           "抖音子评论列表"
+        ]
+      }
+    },
+    "/api/douyin/get-video-view-count/v1": {
+      "get": {
+        "description": "Retrieves the reported play count and full report details for a Douyin (TikTok China) video by item ID. Use it to analyze the performance of a known video.",
+        "operationId": "getApiDouyinGetVideoViewCountV1",
+        "parameters": [
+          {
+            "description": "User authentication token.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique video item ID on Douyin.",
+            "in": "query",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Report details for the selected Xingtu video.",
+                        "properties": {
+                          "author_info": {
+                            "description": "Creator information returned with the video report.",
+                            "properties": {
+                              "author_id": {
+                                "description": "Xingtu creator identifier returned as text.",
+                                "type": "string"
+                              },
+                              "avatar_uri": {
+                                "description": "Creator avatar image URI.",
+                                "type": "string"
+                              },
+                              "city": {
+                                "description": "City reported for the creator.",
+                                "type": "string"
+                              },
+                              "content_tags": {
+                                "additionalProperties": {
+                                  "description": "Content labels for the group selected by this key.",
+                                  "items": {
+                                    "description": "One content label in the reported group.",
+                                    "type": "string"
+                                  },
+                                  "type": "array"
+                                },
+                                "description": "Creator content tags grouped by keys returned in the report.",
+                                "type": "object"
+                              },
+                              "core_user_id": {
+                                "description": "User identifier reported alongside the creator identifier, returned as text.",
+                                "type": "string"
+                              },
+                              "follower": {
+                                "description": "Creator follower count reported as display text.",
+                                "type": "string"
+                              },
+                              "gender": {
+                                "description": "Gender code reported for the creator.",
+                                "type": "integer"
+                              },
+                              "industry_tags": {
+                                "description": "Industry tags returned for the creator. The list can be empty.",
+                                "type": "array"
+                              },
+                              "name": {
+                                "description": "Display name reported for the creator.",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "base_resp": {
+                            "description": "Status information returned by Xingtu for this request.",
+                            "properties": {
+                              "status_code": {
+                                "description": "Xingtu status code inside the result.",
+                                "type": "integer"
+                              },
+                              "status_message": {
+                                "description": "Message returned with the Xingtu status, which may be empty.",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "video_info": {
+                            "description": "Video information and performance metrics returned in the report.",
+                            "properties": {
+                              "collect_cnt": {
+                                "description": "Video favorite count reported as display text.",
+                                "type": "string"
+                              },
+                              "comment_cnt": {
+                                "description": "Video comment count reported as display text.",
+                                "type": "string"
+                              },
+                              "content_theme_labels": {
+                                "description": "Topic labels reported for the video, when provided.",
+                                "items": {
+                                  "description": "One topic label reported for the video.",
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "create_time": {
+                                "description": "Reported video creation time as text containing a Unix timestamp in seconds.",
+                                "type": "string"
+                              },
+                              "duration": {
+                                "description": "Video duration reported as a number.",
+                                "type": "number"
+                              },
+                              "finish_rate": {
+                                "description": "Reported video completion rate as a number.",
+                                "type": "number"
+                              },
+                              "head_image_uri": {
+                                "description": "Cover image URI returned for the video. It can be a path.",
+                                "type": "string"
+                              },
+                              "interact_cnt": {
+                                "description": "Video interaction count reported as display text.",
+                                "type": "string"
+                              },
+                              "interact_rate": {
+                                "description": "Reported video interaction rate as a number.",
+                                "type": "number"
+                              },
+                              "item_id": {
+                                "description": "Identifier of the Douyin post, returned as text.",
+                                "type": "string"
+                              },
+                              "like_cnt": {
+                                "description": "Video like count reported as display text.",
+                                "type": "string"
+                              },
+                              "music_info": {
+                                "description": "Music information returned for the video.",
+                                "properties": {
+                                  "author": {
+                                    "description": "Author name reported for the music.",
+                                    "type": "string"
+                                  },
+                                  "cover_uri": {
+                                    "description": "Image URI returned for the music cover. It can be a path.",
+                                    "type": "string"
+                                  },
+                                  "cover_url": {
+                                    "description": "Cover image URLs returned for the music.",
+                                    "items": {
+                                      "description": "One cover image URL for the music.",
+                                      "type": "string"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "create_time": {
+                                    "description": "Reported music creation time as text containing a Unix timestamp in seconds.",
+                                    "type": "string"
+                                  },
+                                  "duration": {
+                                    "description": "Music duration reported as text.",
+                                    "type": "string"
+                                  },
+                                  "music_id": {
+                                    "description": "Music identifier returned as text.",
+                                    "type": "string"
+                                  },
+                                  "play_url": {
+                                    "description": "Playback URL returned for the music.",
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "description": "Title reported for the music.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "share_cnt": {
+                                "description": "Video share count reported as display text.",
+                                "type": "string"
+                              },
+                              "title": {
+                                "description": "Title of the video in the report.",
+                                "type": "string"
+                              },
+                              "url": {
+                                "description": "Returned share link for the video.",
+                                "type": "string"
+                              },
+                              "video_id": {
+                                "description": "Reported identifier of the video asset, returned as text.",
+                                "type": "string"
+                              },
+                              "vv_cnt": {
+                                "description": "Play count reported as display text.",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": [
+                          "object",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Video View Count",
+        "tags": [
+          "Douyin (TikTok China)"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "video-view-count-v1",
+        "x-endpoint-family": "douyin_get_video_view_count",
+        "x-highlights": [],
+        "x-order": "14001350",
+        "x-search-aliases": [
+          "Douyin video play count",
+          "抖音视频阅读量",
+          "抖音视频播放量"
         ]
       }
     },
@@ -123914,6 +124329,491 @@
         "x-order": "12001450"
       }
     },
+    "/api/xiaohongshu/get-note-read-count/v1": {
+      "get": {
+        "description": "Retrieves full details, including the reported read count when available, for a Xiaohongshu (RedNote) note by note ID. Use it to track how often a known note has been read.",
+        "operationId": "getApiXiaohongshuGetNoteReadCountV1",
+        "parameters": [
+          {
+            "description": "User authentication token.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The unique note ID on Xiaohongshu.",
+            "in": "query",
+            "name": "noteId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "The fields returned when the response contains a single Pugongying note object.",
+                        "properties": {
+                          "cmtNum": {
+                            "description": "The note comment count reported by Pugongying.",
+                            "type": "integer"
+                          },
+                          "content": {
+                            "description": "The note text, including mentions or topic markup when present.",
+                            "type": "string"
+                          },
+                          "createTime": {
+                            "description": "The note creation time formatted for display in China Standard Time.",
+                            "type": "string"
+                          },
+                          "favNum": {
+                            "description": "The note favorite count reported by Pugongying.",
+                            "type": "integer"
+                          },
+                          "followCnt": {
+                            "description": "The follow count reported alongside the note's metrics. The attribution window is unspecified.",
+                            "type": "integer"
+                          },
+                          "goodCaseCollect": {
+                            "description": "Whether the marketplace marks the note as saved in its example collection.",
+                            "type": "boolean"
+                          },
+                          "headPhoto": {
+                            "description": "The note author's avatar URL, when available.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "imagesList": {
+                            "description": "Images associated with the note, including a cover image when present.",
+                            "items": {
+                              "description": "An image associated with the note.",
+                              "properties": {
+                                "fileId": {
+                                  "description": "The platform file ID of this image.",
+                                  "type": "string"
+                                },
+                                "height": {
+                                  "description": "The image height reported by the platform, in pixels.",
+                                  "type": "integer"
+                                },
+                                "imageExtraInfo": {
+                                  "description": "Additional image metadata, when available.",
+                                  "properties": {
+                                    "imageMetadata": {
+                                      "description": "Image metadata returned by the platform as a string.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": [
+                                    "object",
+                                    "null"
+                                  ]
+                                },
+                                "original": {
+                                  "description": "The original image URL provided by the platform.",
+                                  "type": "string"
+                                },
+                                "traceId": {
+                                  "description": "The platform trace identifier attached to the image.",
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "description": "The image URL returned for display.",
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "description": "The image width reported by the platform, in pixels.",
+                                  "type": "integer"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "impNum": {
+                            "description": "The note impression count reported by Pugongying.",
+                            "type": "integer"
+                          },
+                          "likeNum": {
+                            "description": "The note like count reported by Pugongying.",
+                            "type": "integer"
+                          },
+                          "name": {
+                            "description": "The note author's display name, when available.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "noteId": {
+                            "description": "The unique Xiaohongshu note ID.",
+                            "type": "string"
+                          },
+                          "noteLink": {
+                            "description": "The Xiaohongshu link to the note, including any platform access parameters returned with it.",
+                            "type": "string"
+                          },
+                          "readNum": {
+                            "description": "The note read count reported by Pugongying. Metric availability can vary by note.",
+                            "type": "integer"
+                          },
+                          "shareNum": {
+                            "description": "The note share count reported by Pugongying.",
+                            "type": "integer"
+                          },
+                          "time": {
+                            "description": "Timestamps associated with the note.",
+                            "properties": {
+                              "createTime": {
+                                "description": "The note creation time as a Unix timestamp in milliseconds.",
+                                "type": "integer"
+                              },
+                              "updateTime": {
+                                "description": "The note update time as a Unix timestamp in milliseconds.",
+                                "type": "integer"
+                              },
+                              "userUpdateTime": {
+                                "description": "The user update time field supplied with the note, as a Unix timestamp in milliseconds.",
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "title": {
+                            "description": "The note title, which may be empty.",
+                            "type": "string"
+                          },
+                          "type": {
+                            "description": "The note type code. Observed codes are 1 for image and text and 2 for video.",
+                            "type": "integer"
+                          },
+                          "userId": {
+                            "description": "The Xiaohongshu user ID of the note author.",
+                            "type": "string"
+                          },
+                          "userInfo": {
+                            "description": "Author details from the creator marketplace.",
+                            "properties": {
+                              "avatar": {
+                                "description": "The creator's avatar URL.",
+                                "type": "string"
+                              },
+                              "clickMidNum": {
+                                "description": "The creator-level click median reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "contentTags": {
+                                "description": "Content categories assigned to the creator.",
+                                "items": {
+                                  "description": "A creator content category and its subcategories.",
+                                  "properties": {
+                                    "taxonomy1Tag": {
+                                      "description": "The top-level content category label.",
+                                      "type": "string"
+                                    },
+                                    "taxonomy2Tags": {
+                                      "description": "The subcategory labels under the top-level category.",
+                                      "items": {
+                                        "description": "A content subcategory label.",
+                                        "type": "string"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "cooperType": {
+                                "description": "The marketplace cooperation type code for the creator.",
+                                "type": "integer"
+                              },
+                              "currentLevel": {
+                                "description": "The creator level code reported by the marketplace, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "fansNum": {
+                                "description": "The creator's follower count reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "featureTags": {
+                                "description": "Creator feature tags, when available. The array can be empty.",
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "gender": {
+                                "description": "The gender label reported in the creator profile.",
+                                "type": "string"
+                              },
+                              "interMidNum": {
+                                "description": "The creator-level interaction median reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "isCollect": {
+                                "description": "Whether Pugongying marks the creator as saved.",
+                                "type": "boolean"
+                              },
+                              "kolType": {
+                                "description": "The creator category code used by the marketplace, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "location": {
+                                "description": "The creator location label shown in the marketplace.",
+                                "type": "string"
+                              },
+                              "mEngagementNum": {
+                                "description": "The creator engagement median reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "mengagementNum": {
+                                "description": "A creator engagement metric reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "nickName": {
+                                "description": "The creator's display name in the marketplace.",
+                                "type": "string"
+                              },
+                              "operateState": {
+                                "description": "The creator's marketplace operating status code, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "personalTags": {
+                                "description": "Creator profile tags, when available.",
+                                "items": {
+                                  "description": "A creator profile tag.",
+                                  "type": "string"
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "picturePrice": {
+                                "description": "The marketplace quote for the creator's image and text offering, when available.",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "pictureState": {
+                                "description": "The marketplace status code for the creator's image and text offering, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "priceState": {
+                                "description": "The marketplace status code for the creator's pricing, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "userId": {
+                                "description": "The creator's Xiaohongshu user ID.",
+                                "type": "string"
+                              },
+                              "userType": {
+                                "description": "The creator account type code reported by the marketplace.",
+                                "type": "integer"
+                              },
+                              "videoPrice": {
+                                "description": "The marketplace quote for the creator's video offering, when available.",
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "videoState": {
+                                "description": "The marketplace status code for the creator's video offering, when available.",
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "videoInfo": {
+                            "description": "Video information when available. Image and text notes may return null.",
+                            "properties": {
+                              "chapters": {
+                                "description": "Chapter markers, when available.",
+                                "items": {
+                                  "description": "A video chapter marker.",
+                                  "properties": {
+                                    "text": {
+                                      "description": "The chapter label.",
+                                      "type": "string"
+                                    },
+                                    "time": {
+                                      "description": "The chapter start offset from the beginning of the video, in milliseconds.",
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": [
+                                  "array",
+                                  "null"
+                                ]
+                              },
+                              "firstFrame": {
+                                "description": "The first-frame image reference, when available.",
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "gifKey": {
+                                "description": "The platform storage key for the GIF preview, when available.",
+                                "type": "string"
+                              },
+                              "gifUrl": {
+                                "description": "The URL of the GIF preview, when available.",
+                                "type": "string"
+                              },
+                              "hasFragments": {
+                                "description": "Whether the platform indicates that the video has fragments.",
+                                "type": "boolean"
+                              },
+                              "id": {
+                                "description": "The ID of the video record.",
+                                "type": "string"
+                              },
+                              "meta": {
+                                "description": "Metadata for the video asset.",
+                                "properties": {
+                                  "duration": {
+                                    "description": "The video duration in whole seconds as reported by the platform.",
+                                    "type": "integer"
+                                  },
+                                  "height": {
+                                    "description": "Video height reported by the platform, in pixels.",
+                                    "type": "integer"
+                                  },
+                                  "videoId": {
+                                    "description": "Video identifier in the asset metadata.",
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "description": "Video width reported by the platform, in pixels.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "originVideoKey": {
+                                "description": "The platform storage key for the source video.",
+                                "type": "string"
+                              },
+                              "thumbnail": {
+                                "description": "The video thumbnail URL supplied by the platform.",
+                                "type": "string"
+                              },
+                              "videoKey": {
+                                "description": "The platform storage key for the video.",
+                                "type": "string"
+                              },
+                              "videoKeyList": {
+                                "description": "Additional video asset keys when returned. The array can be empty.",
+                                "type": "array"
+                              },
+                              "videoUrl": {
+                                "description": "The video URL supplied by the platform. It can be empty.",
+                                "type": "string"
+                              },
+                              "volume": {
+                                "description": "The volume value reported for the video.",
+                                "type": "number"
+                              }
+                            },
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Note Read Count",
+        "tags": [
+          "Xiaohongshu (RedNote)"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "note-read-count-v1",
+        "x-endpoint-family": "xiaohongshu_get_note_read_count",
+        "x-highlights": [],
+        "x-order": "12001460",
+        "x-search-aliases": [
+          "Xiaohongshu note views",
+          "小红书笔记阅读量",
+          "小红书笔记浏览量"
+        ]
+      }
+    },
     "/api/xiaohongshu/get-note-sub-comment/v2": {
       "get": {
         "description": "Retrieves replies to a specific Xiaohongshu (RedNote) note comment with cursor pagination. Use it to inspect threaded discussions and continue through reply pages for feedback review or moderation.",
@@ -140652,5 +141552,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "66a7a888c3b548d7"
+  "x-openapi-release-id": "eb383ef922d8bcd2"
 }

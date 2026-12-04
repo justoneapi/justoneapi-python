@@ -101,6 +101,19 @@ class DoubanResource(BaseResource):
             },
         )
 
+    def weekly_reputation_chart_v1(
+        self,
+    ) -> ApiResponse[Any]:
+        """
+        Weekly Reputation Chart
+
+        Retrieves Douban's current weekly movie reputation chart, including the displayed update date and ranked movie links. Use it to track weekly movie recommendations.
+        """
+        return self._get(
+            "/api/douban/weekly-reputation-chart/v1",
+            {},
+        )
+
     def get_recent_hot_movie_v1(
         self,
         *,

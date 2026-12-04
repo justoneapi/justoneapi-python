@@ -500,6 +500,26 @@ class XiaohongshuResource(BaseResource):
             },
         )
 
+    def get_note_read_count_v1(
+        self,
+        *,
+        note_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        Note Read Count
+
+        Retrieves full details, including the reported read count when available, for a Xiaohongshu (RedNote) note by note ID. Use it to track how often a known note has been read.
+
+        Args:
+            note_id: The unique note ID on Xiaohongshu.
+        """
+        return self._get(
+            "/api/xiaohongshu/get-note-read-count/v1",
+            {
+                "noteId": note_id,
+            },
+        )
+
     def get_note_comment_v2(
         self,
         *,

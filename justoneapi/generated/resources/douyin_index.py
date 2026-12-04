@@ -44,7 +44,7 @@ class DouyinIndexResource(BaseResource):
         """
         Realtime Hotspots
 
-        Retrieves the current hotspot lists from Douyin Index in Creator Center. Use it to monitor trending topics and plan timely content.
+        This Douyin Index endpoint is retired. Use GET /api/douyin/hot-list/v1 for the public Douyin hot topics ranking.
         """
         return self._get(
             "/api/douyin-index/get-realtime-hotspots/v1",
