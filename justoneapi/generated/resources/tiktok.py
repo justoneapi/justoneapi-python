@@ -184,3 +184,35 @@ class TiktokResource(BaseResource):
                 "region": region,
             },
         )
+
+    def get_trending_hashtags_v1(
+        self,
+        *,
+        country_code: str | None = "US",
+        time_range: str | None = "7",
+        page: int | None = 1,
+        limit: int | None = 20,
+        industry_id: int | None = None,
+    ) -> ApiResponse[Any]:
+        """
+        Trending Hashtags
+
+        Retrieves the TikTok Creative Center trending hashtag ranking by country and time window, with post counts, views, and trend data. Use it to discover popular hashtags in a market.
+
+        Args:
+            country_code: Two-letter country or region code, such as US or GB.
+            time_range: Time window in days.  Available Values: - `7`: Last 7 days - `30`: Last 30 days - `90`: Last 90 days
+            page: Page number, starting at 1.
+            limit: Number of hashtags per page.
+            industry_id: Top-level Creative Center industry ID. Omit to include all industries.
+        """
+        return self._get(
+            "/api/tiktok/get-trending-hashtags/v1",
+            {
+                "countryCode": country_code,
+                "timeRange": time_range,
+                "page": page,
+                "limit": limit,
+                "industryId": industry_id,
+            },
+        )
