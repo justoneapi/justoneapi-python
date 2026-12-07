@@ -77221,7 +77221,60 @@
         "x-api-version": "v12",
         "x-docs-slug": "product-details-v12",
         "x-endpoint-family": "taobao_get_item_detail",
-        "x-highlights": [],
+        "x-highlights": [
+          {
+            "aliases": [
+              "product coverage",
+              "all Taobao products",
+              "商品覆盖",
+              "所有淘宝商品"
+            ],
+            "concept": "product_coverage",
+            "content": "Supports product detail lookups for all Taobao products by item ID.",
+            "kind": "CAPABILITY",
+            "title": "Product coverage",
+            "type": "info"
+          },
+          {
+            "aliases": [
+              "product price",
+              "SKU price",
+              "商品价格",
+              "SKU价格"
+            ],
+            "concept": "product_price",
+            "content": "Provides product and SKU prices when available.",
+            "kind": "CAPABILITY",
+            "title": "Price",
+            "type": "info"
+          },
+          {
+            "aliases": [
+              "SKU options",
+              "product variants",
+              "SKU规格",
+              "SKU库存"
+            ],
+            "concept": "sku_options",
+            "content": "Provides SKU identifiers, specification options, and reported inventory quantities when available.",
+            "kind": "CAPABILITY",
+            "title": "SKU options",
+            "type": "info"
+          },
+          {
+            "aliases": [
+              "main images",
+              "SKU images",
+              "商品主图",
+              "SKU图片"
+            ],
+            "concept": "main_images",
+            "content": "Provides product and SKU images when available.",
+            "kind": "CAPABILITY",
+            "title": "Product images",
+            "type": "info"
+          }
+        ],
         "x-order": "11001430",
         "x-recommended": true
       }
@@ -150394,5 +150447,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "93ba10ad3aaf801b"
+  "x-openapi-release-id": "0c713190e0c0c4bf"
 }
