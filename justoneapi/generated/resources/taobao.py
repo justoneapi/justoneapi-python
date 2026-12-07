@@ -209,6 +209,26 @@ class TaobaoResource(BaseResource):
             },
         )
 
+    def get_item_detail_v12(
+        self,
+        *,
+        item_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        Product Details
+
+        Retrieves Taobao product details by item ID. Use it to look up product information for catalog research or monitoring.
+
+        Args:
+            item_id: Taobao product ID.
+        """
+        return self._get(
+            "/api/taobao/get-item-detail/v12",
+            {
+                "itemId": item_id,
+            },
+        )
+
     def get_item_description_v1(
         self,
         *,

@@ -243,6 +243,126 @@
           "recordTime"
         ],
         "type": "object"
+      },
+      "TwitterPostTimelineInstructions": {
+        "description": "Instructions for constructing the current timeline page.",
+        "items": {
+          "description": "Timeline instruction.",
+          "properties": {
+            "entries": {
+              "description": "Results and pagination cursors added to the timeline.",
+              "items": {
+                "description": "Timeline entry.",
+                "properties": {
+                  "content": {
+                    "description": "Result or pagination cursor carried by the entry.",
+                    "properties": {
+                      "cursorType": {
+                        "description": "Position or direction of the pagination cursor.",
+                        "type": "string"
+                      },
+                      "itemContent": {
+                        "description": "Content of an individual result.",
+                        "properties": {
+                          "itemType": {
+                            "description": "Type of result item.",
+                            "type": "string"
+                          },
+                          "tweet_results": {
+                            "description": "Post result returned for the timeline entry.",
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "value": {
+                        "description": "Opaque cursor for a subsequent page.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "entryId": {
+                    "description": "Identifier of the timeline entry.",
+                    "type": "string"
+                  },
+                  "sortIndex": {
+                    "description": "Sort index of the timeline entry.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": {
+              "description": "Instruction type. TimelineAddEntries provides the entries array.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "TwitterUserTimelineInstructions": {
+        "description": "Instructions for constructing the current timeline page.",
+        "items": {
+          "description": "Timeline instruction.",
+          "properties": {
+            "entries": {
+              "description": "Results and pagination cursors added to the timeline.",
+              "items": {
+                "description": "Timeline entry.",
+                "properties": {
+                  "content": {
+                    "description": "Result or pagination cursor carried by the entry.",
+                    "properties": {
+                      "cursorType": {
+                        "description": "Position or direction of the pagination cursor.",
+                        "type": "string"
+                      },
+                      "itemContent": {
+                        "description": "Content of an individual result.",
+                        "properties": {
+                          "itemType": {
+                            "description": "Type of result item.",
+                            "type": "string"
+                          },
+                          "user_results": {
+                            "description": "Account result for the timeline entry when provided.",
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "value": {
+                        "description": "Opaque cursor for a subsequent page.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "entryId": {
+                    "description": "Identifier of the timeline entry.",
+                    "type": "string"
+                  },
+                  "sortIndex": {
+                    "description": "Sort index of the timeline entry.",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "type": {
+              "description": "Instruction type. TimelineAddEntries provides the entries array.",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
       }
     }
   },
@@ -76667,7 +76787,442 @@
             "type": "info"
           }
         ],
-        "x-order": "11001425",
+        "x-order": "11001425"
+      }
+    },
+    "/api/taobao/get-item-detail/v12": {
+      "get": {
+        "description": "Retrieves Taobao product details by item ID. Use it to look up product information for catalog research or monitoring.",
+        "operationId": "getApiTaobaoGetItemDetailV12",
+        "parameters": [
+          {
+            "description": "Access token for this API service.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Taobao product ID.",
+            "in": "query",
+            "name": "itemId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Taobao product details and optional additional product information.",
+                        "properties": {
+                          "ItemInfo": {
+                            "description": "Additional product and promotion information, when returned.",
+                            "properties": {
+                              "afterCouponAmountPrice": {
+                                "description": "Reported promotion-related price amount as text.",
+                                "type": "string"
+                              },
+                              "auctionIconUrl": {
+                                "description": "Image reference for an icon associated with the product.",
+                                "type": "string"
+                              },
+                              "hasSubsidy": {
+                                "description": "Reported subsidy indicator as text.",
+                                "type": "string"
+                              },
+                              "itemId": {
+                                "description": "Taobao product ID as text.",
+                                "type": "string"
+                              },
+                              "itemName": {
+                                "description": "Reported product name.",
+                                "type": "string"
+                              },
+                              "pic": {
+                                "description": "Reported product image reference.",
+                                "type": "string"
+                              },
+                              "preCommissionAmt": {
+                                "description": "Reported commission amount as text.",
+                                "type": "string"
+                              },
+                              "promotionModel": {
+                                "description": "Reported promotion information.",
+                                "properties": {
+                                  "promotionCommissionModel": {
+                                    "description": "Reported promotion commission details.",
+                                    "properties": {
+                                      "preCommissionAmt": {
+                                        "description": "Reported commission amount as text.",
+                                        "type": "string"
+                                      },
+                                      "preCommissionAmtDisplay": {
+                                        "description": "Display text for the reported commission amount.",
+                                        "type": "string"
+                                      },
+                                      "preCommissionRate": {
+                                        "description": "Reported commission rate as text.",
+                                        "type": "string"
+                                      },
+                                      "preCommissionRateDisplay": {
+                                        "description": "Display text for the reported commission rate.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "promotionPriceModel": {
+                                    "description": "Reported promotion prices and display labels.",
+                                    "properties": {
+                                      "promotionPrice": {
+                                        "description": "Reported promotional price as text.",
+                                        "type": "string"
+                                      },
+                                      "promotionPriceDescDisplay": {
+                                        "description": "Display description for the promotional price.",
+                                        "type": "string"
+                                      },
+                                      "promotionPriceDisplay": {
+                                        "description": "Display text for the promotional price.",
+                                        "type": "string"
+                                      },
+                                      "zkPrice": {
+                                        "description": "Additional reported price as text.",
+                                        "type": "string"
+                                      },
+                                      "zkPriceDisplay": {
+                                        "description": "Display text for the additional price.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "promotionTagModel": {
+                                    "description": "Reported promotional labels.",
+                                    "items": {
+                                      "description": "One reported promotional label.",
+                                      "properties": {
+                                        "tagDisplay": {
+                                          "description": "Display text for the promotional label.",
+                                          "type": "string"
+                                        },
+                                        "tagType": {
+                                          "description": "Reported promotional label type.",
+                                          "type": "string"
+                                        },
+                                        "tagTypeDisplay": {
+                                          "description": "Display text for the promotional label type.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "selectedCoupon": {
+                                    "description": "Reported coupon selection as text.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "tk": {
+                                "description": "Additional attribute returned with promotion information.",
+                                "type": "string"
+                              },
+                              "unionPromotionModel": {
+                                "description": "Additional promotion information.",
+                                "properties": {
+                                  "finalPromotionInfo": {
+                                    "description": "Reported final promotion details.",
+                                    "properties": {
+                                      "finalPromotionPath": {
+                                        "description": "Reported path associated with the final promotion.",
+                                        "type": "string"
+                                      },
+                                      "finalPromotionPrice": {
+                                        "description": "Reported final promotion price as text.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "url": {
+                                "description": "Reported product link associated with promotion information.",
+                                "type": "string"
+                              },
+                              "zkFinalPrice": {
+                                "description": "Additional reported item price as text.",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "data": {
+                            "description": "Product details for the requested item.",
+                            "properties": {
+                              "desc": {
+                                "description": "Reported product description, which can contain HTML.",
+                                "type": "string"
+                              },
+                              "imageMapList": {
+                                "additionalProperties": {
+                                  "description": "One image reference.",
+                                  "type": "string"
+                                },
+                                "description": "Additional image references keyed by their reported identifiers.",
+                                "type": "object"
+                              },
+                              "imgList": {
+                                "description": "Reported product images.",
+                                "items": {
+                                  "description": "One product image reference.",
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              },
+                              "itemid": {
+                                "description": "Taobao product ID as text.",
+                                "type": "string"
+                              },
+                              "mi_id": {
+                                "description": "Additional identifier returned with the product details.",
+                                "type": "string"
+                              },
+                              "price": {
+                                "description": "Reported product price as text.",
+                                "type": "string"
+                              },
+                              "productAttr": {
+                                "description": "Structured product attributes and their reported values.",
+                                "items": {
+                                  "description": "One reported product attribute.",
+                                  "properties": {
+                                    "attr": {
+                                      "description": "Reported attribute label.",
+                                      "type": "string"
+                                    },
+                                    "attrID": {
+                                      "description": "Attribute identifier as text.",
+                                      "type": "string"
+                                    },
+                                    "attrTrans": {
+                                      "description": "Alternate text for the attribute label.",
+                                      "type": "string"
+                                    },
+                                    "values": {
+                                      "description": "Reported values for this attribute.",
+                                      "items": {
+                                        "description": "One reported value for a product attribute.",
+                                        "properties": {
+                                          "image": {
+                                            "description": "Image reference associated with the attribute value.",
+                                            "type": "string"
+                                          },
+                                          "value": {
+                                            "description": "Reported attribute value label.",
+                                            "type": "string"
+                                          },
+                                          "valueID": {
+                                            "description": "Attribute value identifier as text.",
+                                            "type": "string"
+                                          },
+                                          "valueTrans": {
+                                            "description": "Alternate text for the attribute value.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "props": {
+                                "additionalProperties": {
+                                  "description": "Reported value of the product property.",
+                                  "type": "string"
+                                },
+                                "description": "Product properties keyed by their reported labels.",
+                                "type": "object"
+                              },
+                              "sales": {
+                                "description": "Reported sales value.",
+                                "type": "integer"
+                              },
+                              "sellerInfo": {
+                                "description": "Reported seller and shop information.",
+                                "properties": {
+                                  "sellerId": {
+                                    "description": "Seller identifier as text.",
+                                    "type": "string"
+                                  },
+                                  "shopID": {
+                                    "description": "Shop identifier as text.",
+                                    "type": "string"
+                                  },
+                                  "shopLink": {
+                                    "description": "Reported shop link.",
+                                    "type": "string"
+                                  },
+                                  "shopLogo": {
+                                    "description": "Image reference for the shop logo.",
+                                    "type": "string"
+                                  },
+                                  "shopTitle": {
+                                    "description": "Reported shop name.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "skuPropNamesMap": {
+                                "additionalProperties": {
+                                  "description": "Reported variant property name.",
+                                  "type": "string"
+                                },
+                                "description": "Variant property names keyed by property identifier.",
+                                "type": "object"
+                              },
+                              "skuPropValsMap": {
+                                "additionalProperties": {
+                                  "description": "Reported variant property value.",
+                                  "type": "string"
+                                },
+                                "description": "Variant property values keyed by value identifier.",
+                                "type": "object"
+                              },
+                              "skus": {
+                                "description": "Reported product variants and their prices and stock.",
+                                "items": {
+                                  "description": "One reported product variant.",
+                                  "properties": {
+                                    "imgUrl": {
+                                      "description": "Image reference associated with the variant.",
+                                      "type": "string"
+                                    },
+                                    "name": {
+                                      "description": "Reported variant name.",
+                                      "type": "string"
+                                    },
+                                    "nameTrans": {
+                                      "description": "Alternate text for the variant name.",
+                                      "type": "string"
+                                    },
+                                    "price": {
+                                      "description": "Reported variant price as text.",
+                                      "type": "string"
+                                    },
+                                    "propsCode": {
+                                      "description": "Reported property codes for the variant.",
+                                      "items": {
+                                        "description": "One variant property code.",
+                                        "type": "integer"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "propsID": {
+                                      "description": "Reported property identifiers for the variant, represented as text.",
+                                      "type": "string"
+                                    },
+                                    "skuID": {
+                                      "description": "Variant identifier as text.",
+                                      "type": "string"
+                                    },
+                                    "specId": {
+                                      "description": "Reported specification identifier as text.",
+                                      "type": "string"
+                                    },
+                                    "stock": {
+                                      "description": "Reported stock quantity for the variant.",
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "title": {
+                                "description": "Reported product title.",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "itemid"
+                            ],
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "data"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Product Details",
+        "tags": [
+          "Taobao and Tmall"
+        ],
+        "x-api-version": "v12",
+        "x-docs-slug": "product-details-v12",
+        "x-endpoint-family": "taobao_get_item_detail",
+        "x-highlights": [],
+        "x-order": "11001430",
         "x-recommended": true
       }
     },
@@ -93758,6 +94313,742 @@
         ]
       }
     },
+    "/api/twitter/get-community-detail/v1": {
+      "get": {
+        "description": "Retrieves information about a public X (Twitter) community, including its name, description, rules, and member count. Use it to identify the community before browsing its posts or members.",
+        "operationId": "getApiTwitterGetCommunityDetailV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the public X community.",
+            "in": "query",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Public information about the requested community.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "communityResults": {
+                                "description": "Requested community.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved community information.",
+                                    "properties": {
+                                      "created_at": {
+                                        "description": "Numeric community creation timestamp.",
+                                        "type": "number"
+                                      },
+                                      "description": {
+                                        "description": "Community description.",
+                                        "type": "string"
+                                      },
+                                      "member_count": {
+                                        "description": "Number of community members.",
+                                        "type": "number"
+                                      },
+                                      "name": {
+                                        "description": "Name of the community.",
+                                        "type": "string"
+                                      },
+                                      "rest_id": {
+                                        "description": "X community ID.",
+                                        "type": "string"
+                                      },
+                                      "rules": {
+                                        "description": "Rules published by the community.",
+                                        "items": {
+                                          "description": "Community rule.",
+                                          "properties": {
+                                            "name": {
+                                              "description": "Name of the rule.",
+                                              "type": "string"
+                                            },
+                                            "rest_id": {
+                                              "description": "Identifier of the rule.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "type": "array"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Community Detail",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "community-detail-v1",
+        "x-endpoint-family": "twitter_get_community_detail",
+        "x-highlights": [],
+        "x-order": 31002300
+      }
+    },
+    "/api/twitter/get-community-members/v1": {
+      "get": {
+        "description": "Lists accounts in a public X (Twitter) community with cursor pagination. Use it to see who participates in the community.",
+        "operationId": "getApiTwitterGetCommunityMembersV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the public X community.",
+            "in": "query",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Next-page cursor returned in the previous response.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Page of account results for the members of a community.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "communityResults": {
+                                "description": "Requested community.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved community.",
+                                    "properties": {
+                                      "members_slice": {
+                                        "description": "Current page of community members.",
+                                        "properties": {
+                                          "items_results": {
+                                            "description": "Member account entries.",
+                                            "items": {
+                                              "description": "Community member entry.",
+                                              "properties": {
+                                                "result": {
+                                                  "description": "Account and membership information.",
+                                                  "properties": {
+                                                    "community_role": {
+                                                      "description": "Role of this account in the community.",
+                                                      "type": "string"
+                                                    },
+                                                    "legacy": {
+                                                      "description": "Public profile fields.",
+                                                      "properties": {
+                                                        "name": {
+                                                          "description": "Account display name.",
+                                                          "type": "string"
+                                                        },
+                                                        "screen_name": {
+                                                          "description": "Account username without the @ prefix.",
+                                                          "type": "string"
+                                                        }
+                                                      },
+                                                      "type": "object"
+                                                    },
+                                                    "rest_id": {
+                                                      "description": "X account ID.",
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "type": "object"
+                                                }
+                                              },
+                                              "type": "object"
+                                            },
+                                            "type": "array"
+                                          },
+                                          "next_cursor": {
+                                            "description": "Opaque cursor for the next page when available.",
+                                            "type": [
+                                              "string",
+                                              "null"
+                                            ]
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Community Members",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "community-members-v1",
+        "x-endpoint-family": "twitter_get_community_members",
+        "x-highlights": [],
+        "x-order": 31002500
+      }
+    },
+    "/api/twitter/get-community-posts/v1": {
+      "get": {
+        "description": "Lists posts from a public X (Twitter) community with relevance or recency sorting and cursor pagination. Use it to monitor conversations within the community.",
+        "operationId": "getApiTwitterGetCommunityPostsV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the public X community.",
+            "in": "query",
+            "name": "communityId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of entries. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order for community posts.\n\nAvailable Values:\n- `RELEVANCE`: Rank posts by relevance\n- `RECENCY`: Rank posts by recency",
+            "in": "query",
+            "name": "section",
+            "required": false,
+            "schema": {
+              "default": "RELEVANCE",
+              "description": "Sort order for X community posts",
+              "enum": [
+                "Relevance",
+                "Recency"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Post timeline for the requested community.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "communityResults": {
+                                "description": "Requested community.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved community.",
+                                    "properties": {
+                                      "ranked_community_timeline": {
+                                        "description": "Community timeline container.",
+                                        "properties": {
+                                          "timeline": {
+                                            "description": "Post timeline for the community.",
+                                            "properties": {
+                                              "instructions": {
+                                                "$ref": "#/components/schemas/TwitterPostTimelineInstructions"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Community Posts",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "community-posts-v1",
+        "x-endpoint-family": "twitter_get_community_posts",
+        "x-highlights": [],
+        "x-order": 31002400
+      }
+    },
+    "/api/twitter/get-list-detail/v1": {
+      "get": {
+        "description": "Retrieves the details of a public X (Twitter) List, including its name, description, and member and subscriber counts. Use it to identify a curated List before reading its posts.",
+        "operationId": "getApiTwitterGetListDetailV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the public X List.",
+            "in": "query",
+            "name": "listId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Public details for the requested list.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "list": {
+                                "description": "Resolved list information.",
+                                "properties": {
+                                  "created_at": {
+                                    "description": "Numeric list creation timestamp.",
+                                    "type": "number"
+                                  },
+                                  "description": {
+                                    "description": "Description of the list.",
+                                    "type": "string"
+                                  },
+                                  "id_str": {
+                                    "description": "X list ID.",
+                                    "type": "string"
+                                  },
+                                  "member_count": {
+                                    "description": "Number of list members.",
+                                    "type": "number"
+                                  },
+                                  "mode": {
+                                    "description": "List visibility mode.",
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "description": "Name of the list.",
+                                    "type": "string"
+                                  },
+                                  "subscriber_count": {
+                                    "description": "Number of accounts subscribed to the list.",
+                                    "type": "number"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "List Detail",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "list-detail-v1",
+        "x-endpoint-family": "twitter_get_list_detail",
+        "x-highlights": [],
+        "x-order": 31002600
+      }
+    },
+    "/api/twitter/get-list-posts/v1": {
+      "get": {
+        "description": "Lists posts from the accounts in a public X (Twitter) List with cursor pagination. Use it to follow a curated set of accounts.",
+        "operationId": "getApiTwitterGetListPostsV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the public X List.",
+            "in": "query",
+            "name": "listId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of entries. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Post timeline for the requested list.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "list": {
+                                "description": "Resolved list.",
+                                "properties": {
+                                  "tweets_timeline": {
+                                    "description": "List timeline container.",
+                                    "properties": {
+                                      "timeline": {
+                                        "description": "Post timeline for the list.",
+                                        "properties": {
+                                          "instructions": {
+                                            "$ref": "#/components/schemas/TwitterPostTimelineInstructions"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "List Posts",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "list-posts-v1",
+        "x-endpoint-family": "twitter_get_list_posts",
+        "x-highlights": [],
+        "x-order": 31002700
+      }
+    },
     "/api/twitter/get-post-comments/v1": {
       "get": {
         "description": "Retrieves the latest comments for an X (Twitter) post identified by tweet ID, with cursor pagination. Use it to review recent discussion on a known post and continue through additional comment pages.",
@@ -94381,6 +95672,120 @@
         ]
       }
     },
+    "/api/twitter/get-post-conversation/v1": {
+      "get": {
+        "description": "Retrieves the conversation timeline around an X (Twitter) post with cursor pagination. Use it to read the post in the context of the surrounding replies.",
+        "operationId": "getApiTwitterGetPostConversationV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the X post.",
+            "in": "query",
+            "name": "tweetId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Discussion timeline for the requested post.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "threaded_conversation_with_injections_v2": {
+                                "description": "Conversation entries, which can include grouped replies.",
+                                "properties": {
+                                  "instructions": {
+                                    "$ref": "#/components/schemas/TwitterPostTimelineInstructions"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Post Conversation",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "post-conversation-v1",
+        "x-endpoint-family": "twitter_get_post_conversation",
+        "x-highlights": [],
+        "x-order": 31002200
+      }
+    },
     "/api/twitter/get-post-detail/v1": {
       "get": {
         "description": "Retrieves the full detail of an X (Twitter) post identified by its tweet ID. Use it to inspect a known post after finding it through search, a user timeline, or an existing post URL.",
@@ -94995,6 +96400,266 @@
         ]
       }
     },
+    "/api/twitter/get-post-reposters/v1": {
+      "get": {
+        "description": "Lists accounts that reposted an X (Twitter) post with cursor pagination. Use it to see who helped distribute the post.",
+        "operationId": "getApiTwitterGetPostRepostersV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric ID of the X post.",
+            "in": "query",
+            "name": "tweetId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of entries. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 20,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Timeline of accounts that reposted the specified post.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "retweeters_timeline": {
+                                "description": "Reposting account timeline container.",
+                                "properties": {
+                                  "timeline": {
+                                    "description": "Timeline of reposting accounts.",
+                                    "properties": {
+                                      "instructions": {
+                                        "$ref": "#/components/schemas/TwitterUserTimelineInstructions"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Post Reposters",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "post-reposters-v1",
+        "x-endpoint-family": "twitter_get_post_reposters",
+        "x-highlights": [],
+        "x-order": 31002100
+      }
+    },
+    "/api/twitter/get-trend-locations/v1": {
+      "get": {
+        "description": "Lists locations that support X (Twitter) trending topics, with their names and WOEIDs. Use the WOEID to request the trending topics for a selected location.",
+        "operationId": "getApiTwitterGetTrendLocationsV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Locations that have an X trending topics list.",
+                        "items": {
+                          "properties": {
+                            "country": {
+                              "description": "Country associated with the location. The worldwide entry can have an empty country.",
+                              "type": "string"
+                            },
+                            "countryCode": {
+                              "description": "Two-letter country code when available.",
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "name": {
+                              "description": "Display name of the location.",
+                              "type": "string"
+                            },
+                            "parentid": {
+                              "description": "Where On Earth ID of the parent location.",
+                              "type": "integer"
+                            },
+                            "placeType": {
+                              "description": "Classification of the location.",
+                              "properties": {
+                                "code": {
+                                  "description": "Numeric location type code.",
+                                  "type": "integer"
+                                },
+                                "name": {
+                                  "description": "Name of the location type.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "url": {
+                              "description": "Link associated with the geographic location.",
+                              "type": "string"
+                            },
+                            "woeid": {
+                              "description": "Where On Earth ID to use in trending topics requests.",
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "woeid"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Trend Locations",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "trend-locations-v1",
+        "x-endpoint-family": "twitter_get_trend_locations",
+        "x-highlights": [],
+        "x-order": 31001500
+      }
+    },
     "/api/twitter/get-trends/v1": {
       "get": {
         "description": "Retrieves current X (Twitter) trending topics for a country, defaulting to the United States. Use it to discover popular topics in a market.",
@@ -95173,6 +96838,337 @@
           "X 推特地区热榜",
           "推特热门话题"
         ]
+      }
+    },
+    "/api/twitter/get-trends/v2": {
+      "get": {
+        "description": "Retrieves current X (Twitter) trending topics for a location identified by its WOEID. Use it to discover topics people are discussing worldwide or in a specific market.",
+        "operationId": "getApiTwitterGetTrendsV2",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Where On Earth ID for the location (1 for worldwide, 23424977 for the United States).",
+            "in": "query",
+            "name": "woeid",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Trending-topic lists for the requested location.",
+                        "items": {
+                          "properties": {
+                            "as_of": {
+                              "description": "Time at which the trending-topic list was current.",
+                              "type": "string"
+                            },
+                            "created_at": {
+                              "description": "Creation time of the trending-topic list.",
+                              "type": "string"
+                            },
+                            "locations": {
+                              "description": "Locations associated with the trending-topic list.",
+                              "items": {
+                                "properties": {
+                                  "name": {
+                                    "description": "Name of the location.",
+                                    "type": "string"
+                                  },
+                                  "woeid": {
+                                    "description": "Where On Earth ID of the location.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "type": "array"
+                            },
+                            "trends": {
+                              "description": "Trending topics in the order returned for the location.",
+                              "items": {
+                                "properties": {
+                                  "name": {
+                                    "description": "Display name of the trending topic.",
+                                    "type": "string"
+                                  },
+                                  "query": {
+                                    "description": "Search query associated with the topic.",
+                                    "type": "string"
+                                  },
+                                  "tweet_volume": {
+                                    "description": "Volume of posts associated with the topic when available.",
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "url": {
+                                    "description": "Link to the topic on X.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Trending Topics",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v2",
+        "x-docs-slug": "trending-topics-v2",
+        "x-endpoint-family": "twitter_get_trends",
+        "x-highlights": [],
+        "x-order": 31001401
+      }
+    },
+    "/api/twitter/get-user-about/v1": {
+      "get": {
+        "description": "Retrieves the public About this account information for an X (Twitter) username. Use it to look up an account ID and review available account context.",
+        "operationId": "getApiTwitterGetUserAboutV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "X username, with an optional leading @.",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Account information from the account's About page.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "user_result_by_screen_name": {
+                                "description": "Account matched by username.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved account information.",
+                                    "properties": {
+                                      "about_profile": {
+                                        "description": "About information made available for the account.",
+                                        "properties": {
+                                          "account_based_in": {
+                                            "description": "Location shown on the account's About page.",
+                                            "type": "string"
+                                          },
+                                          "affiliate_username": {
+                                            "description": "Username of the affiliated account when available.",
+                                            "type": "string"
+                                          },
+                                          "learn_more_url": {
+                                            "description": "Link to information about account location labels.",
+                                            "type": "string"
+                                          },
+                                          "location_accurate": {
+                                            "description": "Whether the displayed location is marked accurate.",
+                                            "type": "boolean"
+                                          },
+                                          "source": {
+                                            "description": "Account source label shown on the About page.",
+                                            "type": "string"
+                                          },
+                                          "username_changes": {
+                                            "description": "Information about username changes.",
+                                            "properties": {
+                                              "count": {
+                                                "description": "Number of username changes, returned as text.",
+                                                "type": "string"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "avatar": {
+                                        "description": "Account avatar.",
+                                        "properties": {
+                                          "image_url": {
+                                            "description": "URL of the account avatar.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "core": {
+                                        "description": "Public account identity.",
+                                        "properties": {
+                                          "created_at": {
+                                            "description": "Account creation timestamp.",
+                                            "type": "string"
+                                          },
+                                          "name": {
+                                            "description": "Account display name.",
+                                            "type": "string"
+                                          },
+                                          "screen_name": {
+                                            "description": "Account username without the @ prefix.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "privacy": {
+                                        "description": "Account visibility settings.",
+                                        "properties": {
+                                          "protected": {
+                                            "description": "Whether the account's posts are protected.",
+                                            "type": "boolean"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "rest_id": {
+                                        "description": "X account ID.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User About",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "user-about-v1",
+        "x-endpoint-family": "twitter_get_user_about",
+        "x-highlights": [],
+        "x-order": 31001800
       }
     },
     "/api/twitter/get-user-detail/v1": {
@@ -95386,6 +97382,745 @@
           "Twitter Rest ID 查询",
           "推特账号信息"
         ]
+      }
+    },
+    "/api/twitter/get-user-followers/v1": {
+      "get": {
+        "description": "Lists accounts that follow an X (Twitter) account using its numeric Rest ID and cursor pagination. Use it to analyze the account's audience.",
+        "operationId": "getApiTwitterGetUserFollowersV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric Rest ID of the X account.",
+            "in": "query",
+            "name": "restId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of accounts. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Account relationship timeline with profile entries and pagination cursors.",
+                        "properties": {
+                          "data": {
+                            "description": "Data for the account whose relationships were requested.",
+                            "properties": {
+                              "user": {
+                                "description": "Account lookup result.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved account and its relationship timeline when available.",
+                                    "properties": {
+                                      "timeline": {
+                                        "description": "Relationship timeline container.",
+                                        "properties": {
+                                          "timeline": {
+                                            "description": "Timeline for the requested relationships.",
+                                            "properties": {
+                                              "instructions": {
+                                                "description": "Instructions for constructing the current timeline page.",
+                                                "items": {
+                                                  "properties": {
+                                                    "entries": {
+                                                      "description": "Profile and pagination cursor entries added to the timeline.",
+                                                      "items": {
+                                                        "properties": {
+                                                          "content": {
+                                                            "description": "Profile content or a pagination cursor.",
+                                                            "properties": {
+                                                              "cursorType": {
+                                                                "description": "Position or direction of the pagination cursor.",
+                                                                "type": "string"
+                                                              },
+                                                              "entryType": {
+                                                                "description": "Type of timeline entry content.",
+                                                                "type": "string"
+                                                              },
+                                                              "itemContent": {
+                                                                "description": "Profile content carried by the entry.",
+                                                                "properties": {
+                                                                  "itemType": {
+                                                                    "description": "Type of timeline item.",
+                                                                    "type": "string"
+                                                                  },
+                                                                  "user_results": {
+                                                                    "description": "Account result for the relationship entry.",
+                                                                    "properties": {
+                                                                      "result": {
+                                                                        "description": "Related account. Profile fields may be absent if the account is unavailable.",
+                                                                        "properties": {
+                                                                          "legacy": {
+                                                                            "description": "Public profile fields when available.",
+                                                                            "properties": {
+                                                                              "description": {
+                                                                                "description": "Account bio.",
+                                                                                "type": "string"
+                                                                              },
+                                                                              "followers_count": {
+                                                                                "description": "Number of accounts following this account.",
+                                                                                "type": "integer"
+                                                                              },
+                                                                              "friends_count": {
+                                                                                "description": "Number of accounts this account follows.",
+                                                                                "type": "integer"
+                                                                              }
+                                                                            },
+                                                                            "type": "object"
+                                                                          },
+                                                                          "rest_id": {
+                                                                            "description": "X account ID.",
+                                                                            "type": "string"
+                                                                          }
+                                                                        },
+                                                                        "type": "object"
+                                                                      }
+                                                                    },
+                                                                    "type": "object"
+                                                                  }
+                                                                },
+                                                                "type": "object"
+                                                              },
+                                                              "value": {
+                                                                "description": "Opaque cursor for a subsequent page.",
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "type": "object"
+                                                          },
+                                                          "entryId": {
+                                                            "description": "Identifier of the timeline entry.",
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "type": "object"
+                                                      },
+                                                      "type": "array"
+                                                    },
+                                                    "type": {
+                                                      "description": "Instruction type. TimelineAddEntries provides the entries array.",
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "type": "object"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User Followers",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "user-followers-v1",
+        "x-endpoint-family": "twitter_get_user_followers",
+        "x-highlights": [],
+        "x-order": 31001600
+      }
+    },
+    "/api/twitter/get-user-following/v1": {
+      "get": {
+        "description": "Lists accounts followed by an X (Twitter) account using its numeric Rest ID and cursor pagination. Use it to explore the account's connections.",
+        "operationId": "getApiTwitterGetUserFollowingV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric Rest ID of the X account.",
+            "in": "query",
+            "name": "restId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of accounts. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Account relationship timeline with profile entries and pagination cursors.",
+                        "properties": {
+                          "data": {
+                            "description": "Data for the account whose relationships were requested.",
+                            "properties": {
+                              "user": {
+                                "description": "Account lookup result.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved account and its relationship timeline when available.",
+                                    "properties": {
+                                      "timeline": {
+                                        "description": "Relationship timeline container.",
+                                        "properties": {
+                                          "timeline": {
+                                            "description": "Timeline for the requested relationships.",
+                                            "properties": {
+                                              "instructions": {
+                                                "description": "Instructions for constructing the current timeline page.",
+                                                "items": {
+                                                  "properties": {
+                                                    "entries": {
+                                                      "description": "Profile and pagination cursor entries added to the timeline.",
+                                                      "items": {
+                                                        "properties": {
+                                                          "content": {
+                                                            "description": "Profile content or a pagination cursor.",
+                                                            "properties": {
+                                                              "cursorType": {
+                                                                "description": "Position or direction of the pagination cursor.",
+                                                                "type": "string"
+                                                              },
+                                                              "entryType": {
+                                                                "description": "Type of timeline entry content.",
+                                                                "type": "string"
+                                                              },
+                                                              "itemContent": {
+                                                                "description": "Profile content carried by the entry.",
+                                                                "properties": {
+                                                                  "itemType": {
+                                                                    "description": "Type of timeline item.",
+                                                                    "type": "string"
+                                                                  },
+                                                                  "user_results": {
+                                                                    "description": "Account result for the relationship entry.",
+                                                                    "properties": {
+                                                                      "result": {
+                                                                        "description": "Related account. Profile fields may be absent if the account is unavailable.",
+                                                                        "properties": {
+                                                                          "legacy": {
+                                                                            "description": "Public profile fields when available.",
+                                                                            "properties": {
+                                                                              "description": {
+                                                                                "description": "Account bio.",
+                                                                                "type": "string"
+                                                                              },
+                                                                              "followers_count": {
+                                                                                "description": "Number of accounts following this account.",
+                                                                                "type": "integer"
+                                                                              },
+                                                                              "friends_count": {
+                                                                                "description": "Number of accounts this account follows.",
+                                                                                "type": "integer"
+                                                                              }
+                                                                            },
+                                                                            "type": "object"
+                                                                          },
+                                                                          "rest_id": {
+                                                                            "description": "X account ID.",
+                                                                            "type": "string"
+                                                                          }
+                                                                        },
+                                                                        "type": "object"
+                                                                      }
+                                                                    },
+                                                                    "type": "object"
+                                                                  }
+                                                                },
+                                                                "type": "object"
+                                                              },
+                                                              "value": {
+                                                                "description": "Opaque cursor for a subsequent page.",
+                                                                "type": "string"
+                                                              }
+                                                            },
+                                                            "type": "object"
+                                                          },
+                                                          "entryId": {
+                                                            "description": "Identifier of the timeline entry.",
+                                                            "type": "string"
+                                                          }
+                                                        },
+                                                        "type": "object"
+                                                      },
+                                                      "type": "array"
+                                                    },
+                                                    "type": {
+                                                      "description": "Instruction type. TimelineAddEntries provides the entries array.",
+                                                      "type": "string"
+                                                    }
+                                                  },
+                                                  "type": "object"
+                                                },
+                                                "type": "array"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User Following",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "user-following-v1",
+        "x-endpoint-family": "twitter_get_user_following",
+        "x-highlights": [],
+        "x-order": 31001700
+      }
+    },
+    "/api/twitter/get-user-media/v1": {
+      "get": {
+        "description": "Lists posts on the media timeline of an X (Twitter) account with cursor pagination. Use it to find the account's photos and videos.",
+        "operationId": "getApiTwitterGetUserMediaV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric Rest ID of the X account.",
+            "in": "query",
+            "name": "restId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of entries. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Post timeline for the requested account.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "user": {
+                                "description": "Requested account.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved account.",
+                                    "properties": {
+                                      "timeline_v2": {
+                                        "description": "Account timeline container.",
+                                        "properties": {
+                                          "timeline": {
+                                            "description": "Timeline for the requested account.",
+                                            "properties": {
+                                              "instructions": {
+                                                "$ref": "#/components/schemas/TwitterPostTimelineInstructions"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User Media",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "user-media-v1",
+        "x-endpoint-family": "twitter_get_user_media",
+        "x-highlights": [],
+        "x-order": 31002000
+      }
+    },
+    "/api/twitter/get-user-posts-and-replies/v1": {
+      "get": {
+        "description": "Lists posts and replies shared by an X (Twitter) account with cursor pagination. Use it to follow the account's public activity and conversations.",
+        "operationId": "getApiTwitterGetUserPostsAndRepliesV1",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Numeric Rest ID of the X account.",
+            "in": "query",
+            "name": "restId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of entries. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Post timeline for the requested account.",
+                        "properties": {
+                          "data": {
+                            "description": "Data returned for the request.",
+                            "properties": {
+                              "user": {
+                                "description": "Requested account.",
+                                "properties": {
+                                  "result": {
+                                    "description": "Resolved account.",
+                                    "properties": {
+                                      "timeline_v2": {
+                                        "description": "Account timeline container.",
+                                        "properties": {
+                                          "timeline": {
+                                            "description": "Timeline for the requested account.",
+                                            "properties": {
+                                              "instructions": {
+                                                "$ref": "#/components/schemas/TwitterPostTimelineInstructions"
+                                              }
+                                            },
+                                            "type": "object"
+                                          }
+                                        },
+                                        "type": "object"
+                                      }
+                                    },
+                                    "type": "object"
+                                  }
+                                },
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User Posts and Replies",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v1",
+        "x-docs-slug": "user-posts-and-replies-v1",
+        "x-endpoint-family": "twitter_get_user_posts_and_replies",
+        "x-highlights": [],
+        "x-order": 31001900
       }
     },
     "/api/twitter/get-user-posts/v1": {
@@ -97947,6 +100682,232 @@
           "Twitter 时间线搜索",
           "推特关键词分类搜索"
         ]
+      }
+    },
+    "/api/twitter/search/v2": {
+      "get": {
+        "description": "Searches X (Twitter) by keyword and result type with cursor pagination. Use it to find relevant posts, accounts, photos, or videos.",
+        "operationId": "getApiTwitterSearchV2",
+        "parameters": [
+          {
+            "description": "Authentication token required for API access.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Search keyword.",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Search result type.\n\nAvailable Values:\n- `TOP`: Top search results\n- `LATEST`: Latest posts\n- `PEOPLE`: Matching accounts\n- `PHOTOS`: Posts with photos\n- `VIDEOS`: Posts with videos",
+            "in": "query",
+            "name": "searchType",
+            "required": false,
+            "schema": {
+              "default": "TOP",
+              "description": "Type of X (Twitter) search result",
+              "enum": [
+                "Top",
+                "Latest",
+                "People",
+                "Photos",
+                "Videos"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Requested number of search results. The actual number can vary.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "minimum": 1,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Value from the bottom cursor in the previous response for the next page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Search timeline containing result entries and pagination cursor updates.",
+                        "properties": {
+                          "entries": {
+                            "description": "Instructions for adding results to the timeline or replacing an existing entry.",
+                            "items": {
+                              "properties": {
+                                "entries": {
+                                  "description": "Timeline entries added by a TimelineAddEntries instruction.",
+                                  "items": {
+                                    "properties": {
+                                      "content": {
+                                        "description": "Result or pagination cursor carried by the timeline entry.",
+                                        "properties": {
+                                          "cursorType": {
+                                            "description": "Position or direction of the pagination cursor.",
+                                            "type": "string"
+                                          },
+                                          "itemContent": {
+                                            "description": "Content of a search result entry.",
+                                            "properties": {
+                                              "itemType": {
+                                                "description": "Type of the search result item.",
+                                                "type": "string"
+                                              },
+                                              "tweet_results": {
+                                                "description": "Post result when the timeline entry is a post.",
+                                                "type": "object"
+                                              }
+                                            },
+                                            "type": "object"
+                                          },
+                                          "value": {
+                                            "description": "Opaque pagination cursor.",
+                                            "type": "string"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "entryId": {
+                                        "description": "Identifier of the timeline entry.",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "type": "array"
+                                },
+                                "entry": {
+                                  "description": "Replacement entry supplied by a TimelineReplaceEntry instruction.",
+                                  "properties": {
+                                    "content": {
+                                      "description": "Result or pagination cursor carried by the timeline entry.",
+                                      "properties": {
+                                        "cursorType": {
+                                          "description": "Position or direction of the pagination cursor.",
+                                          "type": "string"
+                                        },
+                                        "itemContent": {
+                                          "description": "Content of a search result entry.",
+                                          "properties": {
+                                            "itemType": {
+                                              "description": "Type of the search result item.",
+                                              "type": "string"
+                                            },
+                                            "tweet_results": {
+                                              "description": "Post result when the timeline entry is a post.",
+                                              "type": "object"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "value": {
+                                          "description": "Opaque pagination cursor.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "entryId": {
+                                      "description": "Identifier of the timeline entry.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "entry_id_to_replace": {
+                                  "description": "Identifier of the timeline entry replaced by a TimelineReplaceEntry instruction.",
+                                  "type": "string"
+                                },
+                                "type": {
+                                  "description": "Timeline instruction type, such as TimelineAddEntries or TimelineReplaceEntry.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "entries"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "Search Timeline",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v2",
+        "x-docs-slug": "search-timeline-v2",
+        "x-endpoint-family": "twitter_search",
+        "x-highlights": [],
+        "x-order": 31000901
       }
     },
     "/api/vipshop/get-item-detail/v1": {
@@ -147433,5 +150394,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "ae88840112f33c34"
+  "x-openapi-release-id": "93ba10ad3aaf801b"
 }

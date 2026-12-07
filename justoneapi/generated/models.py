@@ -6,7 +6,7 @@ from __future__ import annotations
 from enum import Enum, IntEnum
 from typing import Annotated, Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, RootModel
 
 
 class SearchApiEndpoint(Enum):
@@ -86,6 +86,112 @@ class Code(IntEnum):
     integer_600 = 600
     integer_601 = 601
     integer_602 = 602
+
+
+class ItemContent(BaseModel):
+    itemType: Annotated[str | None, Field(description="Type of result item.")] = None
+    tweet_results: Annotated[
+        dict[str, Any] | None,
+        Field(description="Post result returned for the timeline entry."),
+    ] = None
+
+
+class Content(BaseModel):
+    cursorType: Annotated[
+        str | None, Field(description="Position or direction of the pagination cursor.")
+    ] = None
+    itemContent: Annotated[
+        ItemContent | None, Field(description="Content of an individual result.")
+    ] = None
+    value: Annotated[
+        str | None, Field(description="Opaque cursor for a subsequent page.")
+    ] = None
+
+
+class Entry(BaseModel):
+    content: Annotated[
+        Content | None,
+        Field(description="Result or pagination cursor carried by the entry."),
+    ] = None
+    entryId: Annotated[
+        str | None, Field(description="Identifier of the timeline entry.")
+    ] = None
+    sortIndex: Annotated[
+        str | None, Field(description="Sort index of the timeline entry.")
+    ] = None
+
+
+class TwitterPostTimelineInstruction(BaseModel):
+    entries: Annotated[
+        list[Entry] | None,
+        Field(description="Results and pagination cursors added to the timeline."),
+    ] = None
+    type: Annotated[
+        str | None,
+        Field(
+            description="Instruction type. TimelineAddEntries provides the entries array."
+        ),
+    ] = None
+
+
+class TwitterPostTimelineInstructions(RootModel[list[TwitterPostTimelineInstruction]]):
+    root: Annotated[
+        list[TwitterPostTimelineInstruction],
+        Field(description="Instructions for constructing the current timeline page."),
+    ]
+
+
+class ItemContent1(BaseModel):
+    itemType: Annotated[str | None, Field(description="Type of result item.")] = None
+    user_results: Annotated[
+        dict[str, Any] | None,
+        Field(description="Account result for the timeline entry when provided."),
+    ] = None
+
+
+class Content1(BaseModel):
+    cursorType: Annotated[
+        str | None, Field(description="Position or direction of the pagination cursor.")
+    ] = None
+    itemContent: Annotated[
+        ItemContent1 | None, Field(description="Content of an individual result.")
+    ] = None
+    value: Annotated[
+        str | None, Field(description="Opaque cursor for a subsequent page.")
+    ] = None
+
+
+class Entry1(BaseModel):
+    content: Annotated[
+        Content1 | None,
+        Field(description="Result or pagination cursor carried by the entry."),
+    ] = None
+    entryId: Annotated[
+        str | None, Field(description="Identifier of the timeline entry.")
+    ] = None
+    sortIndex: Annotated[
+        str | None, Field(description="Sort index of the timeline entry.")
+    ] = None
+
+
+class TwitterUserTimelineInstruction(BaseModel):
+    entries: Annotated[
+        list[Entry1] | None,
+        Field(description="Results and pagination cursors added to the timeline."),
+    ] = None
+    type: Annotated[
+        str | None,
+        Field(
+            description="Instruction type. TimelineAddEntries provides the entries array."
+        ),
+    ] = None
+
+
+class TwitterUserTimelineInstructions(RootModel[list[TwitterUserTimelineInstruction]]):
+    root: Annotated[
+        list[TwitterUserTimelineInstruction],
+        Field(description="Instructions for constructing the current timeline page."),
+    ]
 
 
 class ApiRequestParams(BaseModel):

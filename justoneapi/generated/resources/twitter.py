@@ -35,6 +35,35 @@ class TwitterResource(BaseResource):
             },
         )
 
+    def search_v2(
+        self,
+        *,
+        keyword: str,
+        search_type: str | None = "TOP",
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Search Timeline
+
+        Searches X (Twitter) by keyword and result type with cursor pagination. Use it to find relevant posts, accounts, photos, or videos.
+
+        Args:
+            keyword: Search keyword.
+            search_type: Search result type.  Available Values: - `TOP`: Top search results - `LATEST`: Latest posts - `PEOPLE`: Matching accounts - `PHOTOS`: Posts with photos - `VIDEOS`: Posts with videos
+            limit: Requested number of search results. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/search/v2",
+            {
+                "keyword": keyword,
+                "searchType": search_type,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
     def get_user_detail_v1(
         self,
         *,
@@ -138,5 +167,329 @@ class TwitterResource(BaseResource):
             "/api/twitter/get-trends/v1",
             {
                 "country": country,
+            },
+        )
+
+    def get_trends_v2(
+        self,
+        *,
+        woeid: str | None = None,
+    ) -> ApiResponse[Any]:
+        """
+        Trending Topics
+
+        Retrieves current X (Twitter) trending topics for a location identified by its WOEID. Use it to discover topics people are discussing worldwide or in a specific market.
+
+        Args:
+            woeid: Where On Earth ID for the location (1 for worldwide, 23424977 for the United States).
+        """
+        return self._get(
+            "/api/twitter/get-trends/v2",
+            {
+                "woeid": woeid,
+            },
+        )
+
+    def get_trend_locations_v1(
+        self,
+    ) -> ApiResponse[Any]:
+        """
+        Trend Locations
+
+        Lists locations that support X (Twitter) trending topics, with their names and WOEIDs. Use the WOEID to request the trending topics for a selected location.
+        """
+        return self._get(
+            "/api/twitter/get-trend-locations/v1",
+            {},
+        )
+
+    def get_user_followers_v1(
+        self,
+        *,
+        rest_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        User Followers
+
+        Lists accounts that follow an X (Twitter) account using its numeric Rest ID and cursor pagination. Use it to analyze the account's audience.
+
+        Args:
+            rest_id: Numeric Rest ID of the X account.
+            limit: Requested number of accounts. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-user-followers/v1",
+            {
+                "restId": rest_id,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
+    def get_user_following_v1(
+        self,
+        *,
+        rest_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        User Following
+
+        Lists accounts followed by an X (Twitter) account using its numeric Rest ID and cursor pagination. Use it to explore the account's connections.
+
+        Args:
+            rest_id: Numeric Rest ID of the X account.
+            limit: Requested number of accounts. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-user-following/v1",
+            {
+                "restId": rest_id,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
+    def get_user_about_v1(
+        self,
+        *,
+        username: str,
+    ) -> ApiResponse[Any]:
+        """
+        User About
+
+        Retrieves the public About this account information for an X (Twitter) username. Use it to look up an account ID and review available account context.
+
+        Args:
+            username: X username, with an optional leading @.
+        """
+        return self._get(
+            "/api/twitter/get-user-about/v1",
+            {
+                "username": username,
+            },
+        )
+
+    def get_user_posts_and_replies_v1(
+        self,
+        *,
+        rest_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        User Posts and Replies
+
+        Lists posts and replies shared by an X (Twitter) account with cursor pagination. Use it to follow the account's public activity and conversations.
+
+        Args:
+            rest_id: Numeric Rest ID of the X account.
+            limit: Requested number of entries. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-user-posts-and-replies/v1",
+            {
+                "restId": rest_id,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
+    def get_user_media_v1(
+        self,
+        *,
+        rest_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        User Media
+
+        Lists posts on the media timeline of an X (Twitter) account with cursor pagination. Use it to find the account's photos and videos.
+
+        Args:
+            rest_id: Numeric Rest ID of the X account.
+            limit: Requested number of entries. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-user-media/v1",
+            {
+                "restId": rest_id,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
+    def get_post_reposters_v1(
+        self,
+        *,
+        tweet_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Post Reposters
+
+        Lists accounts that reposted an X (Twitter) post with cursor pagination. Use it to see who helped distribute the post.
+
+        Args:
+            tweet_id: Numeric ID of the X post.
+            limit: Requested number of entries. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-post-reposters/v1",
+            {
+                "tweetId": tweet_id,
+                "limit": limit,
+                "cursor": cursor,
+            },
+        )
+
+    def get_post_conversation_v1(
+        self,
+        *,
+        tweet_id: str,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Post Conversation
+
+        Retrieves the conversation timeline around an X (Twitter) post with cursor pagination. Use it to read the post in the context of the surrounding replies.
+
+        Args:
+            tweet_id: Numeric ID of the X post.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-post-conversation/v1",
+            {
+                "tweetId": tweet_id,
+                "cursor": cursor,
+            },
+        )
+
+    def get_community_detail_v1(
+        self,
+        *,
+        community_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        Community Detail
+
+        Retrieves information about a public X (Twitter) community, including its name, description, rules, and member count. Use it to identify the community before browsing its posts or members.
+
+        Args:
+            community_id: Numeric ID of the public X community.
+        """
+        return self._get(
+            "/api/twitter/get-community-detail/v1",
+            {
+                "communityId": community_id,
+            },
+        )
+
+    def get_community_posts_v1(
+        self,
+        *,
+        community_id: str,
+        limit: str | None = None,
+        section: str | None = "RELEVANCE",
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Community Posts
+
+        Lists posts from a public X (Twitter) community with relevance or recency sorting and cursor pagination. Use it to monitor conversations within the community.
+
+        Args:
+            community_id: Numeric ID of the public X community.
+            limit: Requested number of entries. The actual number can vary.
+            section: Sort order for community posts.  Available Values: - `RELEVANCE`: Rank posts by relevance - `RECENCY`: Rank posts by recency
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-community-posts/v1",
+            {
+                "communityId": community_id,
+                "limit": limit,
+                "section": section,
+                "cursor": cursor,
+            },
+        )
+
+    def get_community_members_v1(
+        self,
+        *,
+        community_id: str,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Community Members
+
+        Lists accounts in a public X (Twitter) community with cursor pagination. Use it to see who participates in the community.
+
+        Args:
+            community_id: Numeric ID of the public X community.
+            cursor: Next-page cursor returned in the previous response.
+        """
+        return self._get(
+            "/api/twitter/get-community-members/v1",
+            {
+                "communityId": community_id,
+                "cursor": cursor,
+            },
+        )
+
+    def get_list_detail_v1(
+        self,
+        *,
+        list_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        List Detail
+
+        Retrieves the details of a public X (Twitter) List, including its name, description, and member and subscriber counts. Use it to identify a curated List before reading its posts.
+
+        Args:
+            list_id: Numeric ID of the public X List.
+        """
+        return self._get(
+            "/api/twitter/get-list-detail/v1",
+            {
+                "listId": list_id,
+            },
+        )
+
+    def get_list_posts_v1(
+        self,
+        *,
+        list_id: str,
+        limit: str | None = None,
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        List Posts
+
+        Lists posts from the accounts in a public X (Twitter) List with cursor pagination. Use it to follow a curated set of accounts.
+
+        Args:
+            list_id: Numeric ID of the public X List.
+            limit: Requested number of entries. The actual number can vary.
+            cursor: Value from the bottom cursor in the previous response for the next page.
+        """
+        return self._get(
+            "/api/twitter/get-list-posts/v1",
+            {
+                "listId": list_id,
+                "limit": limit,
+                "cursor": cursor,
             },
         )
