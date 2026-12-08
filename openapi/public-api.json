@@ -17421,7 +17421,7 @@
     },
     "/api/douyin-ec/get-item-comments/v1": {
       "get": {
-        "description": "Retrieves paginated customer comments for a Douyin E-commerce product by item ID. Use it to review product feedback for a known marketplace item.",
+        "description": "Retrieves paginated customer comments for a Douyin E-commerce product by item ID with a choice of sort order. Use it to review product feedback for a known marketplace item.",
         "operationId": "getApiDouyinEcGetItemCommentsV1",
         "parameters": [
           {
@@ -17449,6 +17449,21 @@
             "required": false,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Use 0 for the default product review order or 1 for newest first. If omitted, the API uses 1.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "enum": [
+                0,
+                1
+              ],
+              "format": "int32",
+              "type": "integer"
             }
           }
         ],
@@ -150446,5 +150461,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "8455a78bb80a03aa"
+  "x-openapi-release-id": "729799b0291eb9e1"
 }

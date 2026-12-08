@@ -120,21 +120,24 @@ class DouyinEcResource(BaseResource):
         *,
         item_id: str,
         page: str | None = None,
+        sort: int | None = 1,
     ) -> ApiResponse[Any]:
         """
         Item Comments
 
-        Retrieves paginated customer comments for a Douyin E-commerce product by item ID. Use it to review product feedback for a known marketplace item.
+        Retrieves paginated customer comments for a Douyin E-commerce product by item ID with a choice of sort order. Use it to review product feedback for a known marketplace item.
 
         Args:
             item_id: The unique ID of the item on Douyin E-commerce.
             page: Page number for paginated comments.
+            sort: Use 0 for the default product review order or 1 for newest first. If omitted, the API uses 1.
         """
         return self._get(
             "/api/douyin-ec/get-item-comments/v1",
             {
                 "itemId": item_id,
                 "page": page,
+                "sort": sort,
             },
         )
 
