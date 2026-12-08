@@ -123830,7 +123830,7 @@
     },
     "/api/xiaohongshu-pgy/api/solar/kol/data/userId/fans_overall_new_history/v1": {
       "get": {
-        "description": "Retrieve Xiaohongshu Pugongying follower history for a creator over the selected 30- or 90-day period. Use it to track total followers or new-follower growth over time.",
+        "description": "Retrieve Xiaohongshu Pugongying follower history for a creator over the selected 30- or 60-day period. Use it to track total followers or new-follower growth over time.",
         "operationId": "getApiXiaohongshuPgyApiSolarKolDataUserIdFansOverallNewHistoryV1",
         "parameters": [
           {
@@ -123852,13 +123852,12 @@
             }
           },
           {
-            "description": "Time range for data.\n\nAvailable Values:\n- `DAY_30`: Last 30 days\n- `DAY_90`: Last 90 days",
+            "description": "Time range for data.\n\nAvailable Values:\n- `DAY_30`: Last 30 days\n- `DAY_90`: Last 60 days",
             "in": "query",
             "name": "dateType",
             "required": false,
             "schema": {
               "default": "DAY_30",
-              "description": "Date range type",
               "enum": [
                 "DAY_30",
                 "DAY_90"
@@ -150447,5 +150446,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "0c713190e0c0c4bf"
+  "x-openapi-release-id": "8455a78bb80a03aa"
 }

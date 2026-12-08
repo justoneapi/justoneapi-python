@@ -235,11 +235,11 @@ class XiaohongshuPgyResource(BaseResource):
         """
         Follower Growth History
 
-        Retrieve Xiaohongshu Pugongying follower history for a creator over the selected 30- or 90-day period. Use it to track total followers or new-follower growth over time.
+        Retrieve Xiaohongshu Pugongying follower history for a creator over the selected 30- or 60-day period. Use it to track total followers or new-follower growth over time.
 
         Args:
             user_id: KOL's user ID.
-            date_type: Time range for data.  Available Values: - `DAY_30`: Last 30 days - `DAY_90`: Last 90 days
+            date_type: Time range for data.  Available Values: - `DAY_30`: Last 30 days - `DAY_90`: Last 60 days
             increase_type: Type of growth data.  Available Values: - `FANS_TOTAL`: Total fans - `FANS_INCREASE`: New fans increase
         """
         return self._get(
