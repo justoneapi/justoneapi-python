@@ -6063,7 +6063,7 @@
     },
     "/api/1688/search-item-by-image/v1": {
       "get": {
-        "description": "Searches 1688 products by image with pagination, sorting and optional sourcing filters. Use it to find matching products during visual sourcing.",
+        "description": "Searches 1688 products by image with pagination, sorting, and optional filters including keywords and strict matching. Use it to find matching products during visual sourcing.",
         "operationId": "getApi1688SearchItemByImageV1",
         "parameters": [
           {
@@ -6198,6 +6198,26 @@
               "type": "boolean"
             },
             "x-sdk-python-name": "new_arrival"
+          },
+          {
+            "description": "Keywords to filter the image search results.",
+            "in": "query",
+            "name": "keywords",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "keywords"
+          },
+          {
+            "description": "Enables stricter matching and excludes advertised products, which may reduce the number of results. If omitted, strict matching is disabled.",
+            "in": "query",
+            "name": "strictMode",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "x-sdk-python-name": "strict_mode"
           }
         ],
         "responses": {
@@ -17615,18 +17635,17 @@
             "x-sdk-python-name": "page"
           },
           {
-            "description": "Use 0 for the default product review order or 1 for newest first. If omitted, the API uses 1.",
+            "description": "Sort order for the product reviews. Defaults to `LATEST` when omitted. Legacy values `0` and `1` are accepted as aliases for `DEFAULT` and `LATEST`, respectively.\n\nAvailable Values:\n- `DEFAULT`: Default product review order\n- `LATEST`: Newest comments first",
             "in": "query",
             "name": "sort",
             "required": false,
             "schema": {
-              "default": 1,
+              "default": "LATEST",
               "enum": [
-                0,
-                1
+                "DEFAULT",
+                "LATEST"
               ],
-              "format": "int32",
-              "type": "integer"
+              "type": "string"
             },
             "x-sdk-python-name": "sort"
           }
@@ -77312,7 +77331,7 @@
                   "then": {
                     "properties": {
                       "data": {
-                        "description": "Taobao product details and optional additional product information.",
+                        "description": "Reported Taobao product information. A successful response can contain partial product information or no product data.",
                         "properties": {
                           "ItemInfo": {
                             "description": "Additional product and promotion information, when returned.",
@@ -77461,8 +77480,12 @@
                             "type": "object"
                           },
                           "data": {
-                            "description": "Product details for the requested item.",
+                            "description": "Reported product details or an error from the detail lookup.",
                             "properties": {
+                              "code": {
+                                "description": "Reported error code for the detail lookup.",
+                                "type": "integer"
+                              },
                               "desc": {
                                 "description": "Reported product description, which can contain HTML.",
                                 "type": "string"
@@ -77484,11 +77507,18 @@
                                 "type": "array"
                               },
                               "itemid": {
-                                "description": "Taobao product ID as text.",
-                                "type": "string"
+                                "description": "Reported Taobao product ID, when available.",
+                                "type": [
+                                  "string",
+                                  "integer"
+                                ]
                               },
                               "mi_id": {
                                 "description": "Additional identifier returned with the product details.",
+                                "type": "string"
+                              },
+                              "msg": {
+                                "description": "Reported error message for the detail lookup.",
                                 "type": "string"
                               },
                               "price": {
@@ -77652,16 +77682,17 @@
                                 "type": "string"
                               }
                             },
-                            "required": [
-                              "itemid"
-                            ],
                             "type": "object"
                           }
                         },
-                        "required": [
-                          "data"
-                        ],
-                        "type": "object"
+                        "type": [
+                          "object",
+                          "array",
+                          "string",
+                          "number",
+                          "boolean",
+                          "null"
+                        ]
                       }
                     }
                   }
@@ -151367,5 +151398,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "729799b0291eb9e1"
+  "x-openapi-release-id": "3ec3cf9b3d4a387c"
 }

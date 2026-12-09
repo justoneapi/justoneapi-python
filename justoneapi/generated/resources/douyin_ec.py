@@ -120,7 +120,7 @@ class DouyinEcResource(BaseResource):
         *,
         item_id: str,
         page: str | None = None,
-        sort: int | None = 1,
+        sort: str | None = "LATEST",
     ) -> ApiResponse[Any]:
         """
         Item Comments
@@ -130,7 +130,7 @@ class DouyinEcResource(BaseResource):
         Args:
             item_id: The unique ID of the item on Douyin E-commerce.
             page: Page number for paginated comments.
-            sort: Use 0 for the default product review order or 1 for newest first. If omitted, the API uses 1.
+            sort: Sort order for the product reviews. Defaults to `LATEST` when omitted. Legacy values `0` and `1` are accepted as aliases for `DEFAULT` and `LATEST`, respectively.  Available Values: - `DEFAULT`: Default product review order - `LATEST`: Newest comments first
         """
         return self._get(
             "/api/douyin-ec/get-item-comments/v1",

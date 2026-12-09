@@ -247,11 +247,13 @@ class Field1688Resource(BaseResource):
         verified_supplier: bool | None = None,
         free_shipping: bool | None = None,
         new_arrival: bool | None = None,
+        keywords: str | None = None,
+        strict_mode: bool | None = None,
     ) -> ApiResponse[Any]:
         """
         Product Search by Image
 
-        Searches 1688 products by image with pagination, sorting and optional sourcing filters. Use it to find matching products during visual sourcing.
+        Searches 1688 products by image with pagination, sorting, and optional filters including keywords and strict matching. Use it to find matching products during visual sourcing.
 
         Args:
             img_url: Image URL or image reference returned by Image Conversion. Convert external images for the selected search target before searching.
@@ -266,6 +268,8 @@ class Field1688Resource(BaseResource):
             verified_supplier: Filter for verified sellers.
             free_shipping: Filter for free shipping.
             new_arrival: Filter for new products.
+            keywords: Keywords to filter the image search results.
+            strict_mode: Enables stricter matching and excludes advertised products, which may reduce the number of results. If omitted, strict matching is disabled.
         """
         return self._get(
             "/api/1688/search-item-by-image/v1",
@@ -282,6 +286,8 @@ class Field1688Resource(BaseResource):
                 "verifiedSupplier": verified_supplier,
                 "freeShipping": free_shipping,
                 "newArrival": new_arrival,
+                "keywords": keywords,
+                "strictMode": strict_mode,
             },
         )
 
