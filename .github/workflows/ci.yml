@@ -7,6 +7,11 @@ on:
     paths-ignore:
       - 'docs/api-examples/**'
   pull_request:
+  schedule:
+    - cron: '23 * * * *'
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -14,6 +19,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -33,3 +40,34 @@ jobs:
 
       - name: Run tests
         run: python -m pytest
+
+  record-scheduled-check:
+    if: >-
+      github.event_name == 'schedule' &&
+      github.repository == 'justoneapi/justoneapi-python' &&
+      github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Record passing SDK test run
+        shell: bash
+        run: |
+          remote_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$remote_main" != "$GITHUB_SHA" ]]; then
+            echo "::notice::main advanced during the SDK check. This run will keep its result in Actions."
+            exit 0
+          fi
+
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --allow-empty -m "ci: record scheduled SDK test pass" \
+            -m "Tested commit: $GITHUB_SHA" -m "Actions run: $run_url"
+          git push origin HEAD:refs/heads/main
