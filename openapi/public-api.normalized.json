@@ -101560,6 +101560,167 @@
         "x-sdk-resource": "twitter"
       }
     },
+    "/api/twitter/search/v3": {
+      "get": {
+        "description": "Searches public X (Twitter) posts by keyword, with Top or Latest ordering and cursor pagination. Use it to track recent posts about a topic or find its top results.",
+        "operationId": "getApiTwitterSearchV3",
+        "parameters": [
+          {
+            "description": "Search keyword.",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "keyword"
+          },
+          {
+            "description": "Sort order for matching posts.\n\nAvailable Values:\n- `Top`: Top posts for the keyword\n- `Latest`: Most recent posts for the keyword",
+            "in": "query",
+            "name": "searchType",
+            "required": false,
+            "schema": {
+              "default": "Top",
+              "description": "Sort order for X (Twitter) post search",
+              "enum": [
+                "Top",
+                "Latest"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "search_type"
+          },
+          {
+            "description": "Cursor returned in next_cursor by a previous search with the same keyword and sort order.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "default": "",
+              "type": "string"
+            },
+            "x-sdk-python-name": "cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "One page of public X posts matching a keyword search.",
+                        "properties": {
+                          "next_cursor": {
+                            "description": "Opaque token for requesting the next results page, when available. Use it with the same keyword and sort order.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "prev_cursor": {
+                            "description": "Opaque token for requesting the preceding results page, when available.",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "status": {
+                            "const": "ok",
+                            "description": "Status of a successful search response.",
+                            "type": "string"
+                          },
+                          "timeline": {
+                            "description": "Posts on the current results page. A successful search can return an empty page.",
+                            "items": {
+                              "description": "A public X post in the search results.",
+                              "properties": {
+                                "created_at": {
+                                  "description": "Time the post was published, in its original timestamp format.",
+                                  "type": "string"
+                                },
+                                "text": {
+                                  "description": "Text of the post.",
+                                  "type": "string"
+                                },
+                                "tweet_id": {
+                                  "description": "X post ID represented as text.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "status",
+                          "timeline"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Search Timeline",
+        "tags": [
+          "Twitter"
+        ],
+        "x-api-version": "v3",
+        "x-docs-slug": "search-timeline-v3",
+        "x-endpoint-family": "twitter_search",
+        "x-highlights": [],
+        "x-order": 31000902,
+        "x-sdk-class-name": "TwitterResource",
+        "x-sdk-method-name": "search_v3",
+        "x-sdk-resource": "twitter"
+      }
+    },
     "/api/vipshop/get-item-detail/v1": {
       "get": {
         "description": "Retrieves Vipshop product details using one product ID per request. Use it for product research and catalog monitoring.",
@@ -151398,5 +151559,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "3ec3cf9b3d4a387c"
+  "x-openapi-release-id": "bd2cdf980068de34"
 }

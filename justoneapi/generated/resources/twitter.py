@@ -64,6 +64,32 @@ class TwitterResource(BaseResource):
             },
         )
 
+    def search_v3(
+        self,
+        *,
+        keyword: str,
+        search_type: str | None = "Top",
+        cursor: str | None = "",
+    ) -> ApiResponse[Any]:
+        """
+        Search Timeline
+
+        Searches public X (Twitter) posts by keyword, with Top or Latest ordering and cursor pagination. Use it to track recent posts about a topic or find its top results.
+
+        Args:
+            keyword: Search keyword.
+            search_type: Sort order for matching posts.  Available Values: - `Top`: Top posts for the keyword - `Latest`: Most recent posts for the keyword
+            cursor: Cursor returned in next_cursor by a previous search with the same keyword and sort order.
+        """
+        return self._get(
+            "/api/twitter/search/v3",
+            {
+                "keyword": keyword,
+                "searchType": search_type,
+                "cursor": cursor,
+            },
+        )
+
     def get_user_detail_v1(
         self,
         *,
