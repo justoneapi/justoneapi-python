@@ -14,3 +14,6 @@ coverage.xml
 openapi/public-api.previous.json
 **/.DS_Store
 tests/_trial_temp/
+/automation/hourly-ci/.wrangler/
+/automation/hourly-ci/.dev.vars*
+/automation/hourly-ci/.env*

@@ -9,6 +9,12 @@ on:
   pull_request:
   schedule:
     - cron: '23 0-23 * * *'
+  workflow_dispatch:
+    inputs:
+      scheduled_hour:
+        description: UTC hour of the scheduled check (YYYY-MM-DDTHHZ)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -43,9 +49,10 @@ jobs:
 
   record-scheduled-check:
     if: >-
-      github.event_name == 'schedule' &&
       github.repository == 'justoneapi/justoneapi-python' &&
-      github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.scheduled_hour != ''))
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -58,6 +65,9 @@ jobs:
 
       - name: Record passing SDK test run
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULED_HOUR: ${{ inputs.scheduled_hour }}
         run: |
           remote_main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
           if [[ "$remote_main" != "$GITHUB_SHA" ]]; then
@@ -65,9 +75,27 @@ jobs:
             exit 0
           fi
 
+          schedule_message=()
+          if [[ -n "$SCHEDULED_HOUR" ]]; then
+            if [[ ! "$SCHEDULED_HOUR" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3])Z$ ]]; then
+              echo "::error::Expected scheduled_hour in YYYY-MM-DDTHHZ format."
+              exit 1
+            fi
+
+            marker="Scheduled hour: $SCHEDULED_HOUR"
+            since="${SCHEDULED_HOUR%Z}:00:00Z"
+            messages="$(gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/commits" \
+              -f sha="$GITHUB_SHA" -f since="$since" -f per_page=100 --jq '.[].commit.message')"
+            if grep -Fxq -- "$marker" <<< "$messages"; then
+              echo "::notice::A passing SDK check has already been recorded for this hour."
+              exit 0
+            fi
+            schedule_message=(-m "$marker")
+          fi
+
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit --allow-empty -m "ci: record scheduled SDK test pass" \
-            -m "Tested commit: $GITHUB_SHA" -m "Actions run: $run_url"
+            -m "Tested commit: $GITHUB_SHA" -m "Actions run: $run_url" "${schedule_message[@]}"
           git push origin HEAD:refs/heads/main
