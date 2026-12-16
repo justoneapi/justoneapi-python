@@ -440,6 +440,35 @@ class TaobaoResource(BaseResource):
             },
         )
 
+    def get_shop_item_list_v6(
+        self,
+        *,
+        seller_id: str,
+        shop_id: str,
+        sort: str | None = "sales",
+        page: int | None = 1,
+    ) -> ApiResponse[Any]:
+        """
+        Shop Product List
+
+        Lists products in a Taobao shop by seller ID and shop ID, with pagination and sorting by sales, new arrivals, favorites, or overall ranking. Use it to compare monthly sales across products or track new arrivals.
+
+        Args:
+            seller_id: Taobao seller user ID associated with the shop.
+            shop_id: Taobao shop ID associated with the seller.
+            sort: Product sort order.  Available Values: - `comprehensive`: Comprehensive sorting - `sales`: Sort by sales volume - `new`: Sort by new arrivals, newest first - `favorites`: Sort by favorites
+            page: Page number, starting from 1.
+        """
+        return self._get(
+            "/api/taobao/get-shop-item-list/v6",
+            {
+                "sellerId": seller_id,
+                "shopId": shop_id,
+                "sort": sort,
+                "page": page,
+            },
+        )
+
     def get_shop_detail_v1(
         self,
         *,

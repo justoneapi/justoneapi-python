@@ -83143,7 +83143,7 @@
             "required": false,
             "schema": {
               "default": "new",
-              "description": "Sort order for shop product list V3",
+              "description": "Sort order for shop products",
               "enum": [
                 "comprehensive",
                 "sales",
@@ -83898,6 +83898,209 @@
           "Taobao shop category products",
           "淘宝店铺商品列表 V5",
           "淘宝店内搜索"
+        ]
+      }
+    },
+    "/api/taobao/get-shop-item-list/v6": {
+      "get": {
+        "description": "Lists products in a Taobao shop by seller ID and shop ID, with pagination and sorting by sales, new arrivals, favorites, or overall ranking. Use it to compare monthly sales across products or track new arrivals.",
+        "operationId": "getApiTaobaoGetShopItemListV6",
+        "parameters": [
+          {
+            "description": "Taobao seller user ID associated with the shop.",
+            "in": "query",
+            "name": "sellerId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "seller_id"
+          },
+          {
+            "description": "Taobao shop ID associated with the seller.",
+            "in": "query",
+            "name": "shopId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "x-sdk-python-name": "shop_id"
+          },
+          {
+            "description": "Product sort order.\n\nAvailable Values:\n- `comprehensive`: Comprehensive sorting\n- `sales`: Sort by sales volume\n- `new`: Sort by new arrivals, newest first\n- `favorites`: Sort by favorites",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "sales",
+              "description": "Sort order for shop products",
+              "enum": [
+                "comprehensive",
+                "sales",
+                "new",
+                "favorites"
+              ],
+              "type": "string"
+            },
+            "x-sdk-python-name": "sort"
+          },
+          {
+            "description": "Page number, starting from 1.",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "format": "int32",
+              "type": "integer"
+            },
+            "x-sdk-python-name": "page"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "One page of products from the requested Taobao shop.",
+                        "properties": {
+                          "hasNextPage": {
+                            "description": "True when another page is available. Use this flag to decide whether to request the next page.",
+                            "type": "boolean"
+                          },
+                          "list": {
+                            "description": "Products on this page. The list can be empty after the last page.",
+                            "items": {
+                              "description": "A product listed in the shop.",
+                              "properties": {
+                                "biz30Sold": {
+                                  "description": "Exact monthly sales count for this product, returned as a string of digits. Sales sorting does not guarantee strictly descending counts.",
+                                  "type": "string"
+                                },
+                                "categoryId": {
+                                  "description": "Product category ID.",
+                                  "type": "integer"
+                                },
+                                "itemId": {
+                                  "description": "Taobao product ID.",
+                                  "type": "string"
+                                },
+                                "picUrl": {
+                                  "description": "Product image URL.",
+                                  "type": "string"
+                                },
+                                "tags": {
+                                  "description": "Labels displayed on the product listing. The array can be empty.",
+                                  "items": {
+                                    "description": "A product label, such as a shipping offer.",
+                                    "type": "string"
+                                  },
+                                  "type": "array"
+                                },
+                                "title": {
+                                  "description": "Product title.",
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          },
+                          "pageNo": {
+                            "description": "Current page number, starting at 1.",
+                            "type": "integer"
+                          },
+                          "pageSize": {
+                            "description": "Page size. A page may contain fewer products even when more pages are available.",
+                            "type": "integer"
+                          },
+                          "total": {
+                            "description": "Total product count reported for this listing across all pages.",
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "list"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "security": [
+          {
+            "tokenAuth": []
+          }
+        ],
+        "summary": "Shop Product List",
+        "tags": [
+          "Taobao and Tmall"
+        ],
+        "x-api-version": "v6",
+        "x-docs-slug": "shop-product-list-v6",
+        "x-endpoint-family": "taobao_get_shop_item_list",
+        "x-highlights": [
+          {
+            "aliases": [
+              "exact monthly sales",
+              "精确月销量"
+            ],
+            "concept": "exact_monthly_sales",
+            "content": "The biz30Sold field reports exact monthly sales as a string of digits.",
+            "kind": "CAPABILITY",
+            "title": "Exact monthly sales",
+            "type": "tip"
+          }
+        ],
+        "x-order": "11001835",
+        "x-sdk-class-name": "TaobaoResource",
+        "x-sdk-method-name": "get_shop_item_list_v6",
+        "x-sdk-resource": "taobao",
+        "x-search-aliases": [
+          "Taobao shop monthly sales",
+          "淘宝店铺商品列表 V6",
+          "淘宝店铺商品精确月销量"
         ]
       }
     },
@@ -151559,5 +151762,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "bd2cdf980068de34"
+  "x-openapi-release-id": "1e165061c33ce86e"
 }
