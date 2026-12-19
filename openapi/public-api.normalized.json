@@ -13416,11 +13416,11 @@
     },
     "/api/bilibili/get-video-detail/v2": {
       "get": {
-        "description": "Retrieves details for a Bilibili video identified by its BVID. Use it to look up a known video for content review, cataloging, or subsequent engagement analysis.",
+        "description": "Retrieves Bilibili video details by BV or AV ID. If the video is confirmed missing, the request succeeds with code 0 and data.message set to NO VIDEO. Normal successful-call billing or trial usage applies. Requests that return code 301 are not charged.",
         "operationId": "getApiBilibiliGetVideoDetailV2",
         "parameters": [
           {
-            "description": "Bilibili Video ID (BVID).",
+            "description": "Bilibili video ID. Enter a BV ID or the prefix av or AV followed by a positive integer, for example av123456.",
             "in": "query",
             "name": "bvid",
             "required": true,
@@ -13831,6 +13831,10 @@
                           "error": {
                             "description": "Video page error information. It may be an empty object.",
                             "type": "object"
+                          },
+                          "message": {
+                            "description": "Returns NO VIDEO when the video is confirmed missing.",
+                            "type": "string"
                           },
                           "p": {
                             "description": "Number of the selected video part, starting at 1.",
@@ -151764,5 +151768,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "ea5860c919753055"
+  "x-openapi-release-id": "baed01d96813e50d"
 }

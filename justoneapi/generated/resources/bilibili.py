@@ -17,10 +17,10 @@ class BilibiliResource(BaseResource):
         """
         Video Details
 
-        Retrieves details for a Bilibili video identified by its BVID. Use it to look up a known video for content review, cataloging, or subsequent engagement analysis.
+        Retrieves Bilibili video details by BV or AV ID. If the video is confirmed missing, the request succeeds with code 0 and data.message set to NO VIDEO. Normal successful-call billing or trial usage applies. Requests that return code 301 are not charged.
 
         Args:
-            bvid: Bilibili Video ID (BVID).
+            bvid: Bilibili video ID. Enter a BV ID or the prefix av or AV followed by a positive integer, for example av123456.
         """
         return self._get(
             "/api/bilibili/get-video-detail/v2",
