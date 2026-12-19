@@ -76368,6 +76368,7 @@
     },
     "/api/taobao/get-item-detail/v11": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves Taobao product details by item ID. Use it to look up product information for catalog research or monitoring.",
         "operationId": "getApiTaobaoGetItemDetailV11",
         "parameters": [
@@ -77217,6 +77218,7 @@
           "Taobao and Tmall"
         ],
         "x-api-version": "v11",
+        "x-docs-hidden": true,
         "x-docs-slug": "product-details-v11",
         "x-endpoint-family": "taobao_get_item_detail",
         "x-highlights": [
@@ -151762,5 +151764,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "1e165061c33ce86e"
+  "x-openapi-release-id": "ea5860c919753055"
 }
