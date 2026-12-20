@@ -82836,6 +82836,7 @@
     },
     "/api/taobao/get-shop-item-list/v4": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves products from a Taobao or Tmall shop by seller ID with page-based pagination. Use it to browse or monitor a known seller's catalog across result pages.",
         "operationId": "getApiTaobaoGetShopItemListV4",
         "parameters": [
@@ -82995,6 +82996,7 @@
           "Taobao and Tmall"
         ],
         "x-api-version": "v4",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-product-list-v4",
         "x-endpoint-family": "taobao_get_shop_item_list",
         "x-highlights": [
@@ -83413,7 +83415,6 @@
           }
         ],
         "x-order": "11001830",
-        "x-recommended": true,
         "x-search-aliases": [
           "Taobao shop product list v5",
           "Taobao shop category products",
@@ -150855,5 +150856,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "baed01d96813e50d"
+  "x-openapi-release-id": "e0d766ff8fe338ec"
 }
