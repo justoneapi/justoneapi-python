@@ -293,8 +293,8 @@ class FacebookResource(BaseResource):
 
         Args:
             post_id: The legacy numeric identifier of the Facebook post.
-            comment_id: The unique identifier of the parent Facebook comment.
-            expansion_token: The expansion token associated with the parent Facebook comment.
+            comment_id: The parent comment’s legacy_comment_id from Post Comments.
+            expansion_token: Pass the latest expansion_token from the same parent comment in Post Comments unchanged. Fetch the comment again if you have an older token.
         """
         return self._get(
             "/api/facebook/get-comment-replies/v1",

@@ -177,6 +177,26 @@ class KuaishouResource(BaseResource):
             },
         )
 
+    def get_user_detail_v2(
+        self,
+        *,
+        user_id: str,
+    ) -> ApiResponse[Any]:
+        """
+        User Profile
+
+        Retrieve a public Kuaishou profile by numeric user ID. Use it to check a creator's profile after finding their account in search results.
+
+        Args:
+            user_id: The numeric Kuaishou user ID as a string of up to 128 digits.
+        """
+        return self._get(
+            "/api/kuaishou/get-user-detail/v2",
+            {
+                "userId": user_id,
+            },
+        )
+
     def share_url_transfer_v1(
         self,
         *,

@@ -39838,7 +39838,7 @@
             }
           },
           {
-            "description": "The unique identifier of the parent Facebook comment.",
+            "description": "The parent comment’s legacy_comment_id from Post Comments.",
             "in": "query",
             "name": "commentId",
             "required": true,
@@ -39847,7 +39847,7 @@
             }
           },
           {
-            "description": "The expansion token associated with the parent Facebook comment.",
+            "description": "Pass the latest expansion_token from the same parent comment in Post Comments unchanged. Fetch the comment again if you have an older token.",
             "in": "query",
             "name": "expansionToken",
             "required": true,
@@ -41547,7 +41547,7 @@
                                   "type": "integer"
                                 },
                                 "expansion_token": {
-                                  "description": "Opaque value for the parent comment. Pass it as expansionToken when requesting replies to that comment.",
+                                  "description": "Pass this opaque value unchanged as expansionToken when requesting replies to this comment. Fetch the comment again to refresh an older value.",
                                   "type": "string"
                                 },
                                 "is_gif": {
@@ -41559,7 +41559,7 @@
                                   "type": "boolean"
                                 },
                                 "legacy_comment_id": {
-                                  "description": "Legacy numeric comment identifier, returned as a string to preserve its digits.",
+                                  "description": "Legacy numeric comment identifier. Pass this string as commentId together with the same comment's expansion_token when requesting replies.",
                                   "type": "string"
                                 },
                                 "message": {
@@ -58656,6 +58656,798 @@
         ]
       }
     },
+    "/api/kuaishou/get-user-detail/v2": {
+      "get": {
+        "description": "Retrieve a public Kuaishou profile by numeric user ID. Use it to check a creator's profile after finding their account in search results.",
+        "operationId": "getApiKuaishouGetUserDetailV2",
+        "parameters": [
+          {
+            "description": "Access token for this API service.",
+            "in": "query",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The numeric Kuaishou user ID as a string of up to 128 digits.",
+            "example": 1234567890,
+            "in": "query",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[0-9]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  ],
+                  "if": {
+                    "properties": {
+                      "code": {
+                        "const": 0
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "data": {
+                        "description": "Public Kuaishou profile for the requested user ID.",
+                        "properties": {
+                          "clientLog": {
+                            "description": "Client reporting metadata included with the profile.",
+                            "properties": {
+                              "userStatus": {
+                                "description": "Account status value used for client reporting.",
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "host-name": {
+                            "description": "Host label included in the profile response.",
+                            "type": "string"
+                          },
+                          "recommendUserShowStyle": {
+                            "description": "Display style code for recommended accounts.",
+                            "type": "integer"
+                          },
+                          "result": {
+                            "description": "Kuaishou result code. A value of 1 indicates a successful profile lookup.",
+                            "type": "integer"
+                          },
+                          "tips": {
+                            "description": "Additional hints supplied with the profile. This object can be empty.",
+                            "type": "object"
+                          },
+                          "totalPhotoLike": {
+                            "description": "Display information associated with the post like total.",
+                            "properties": {
+                              "showRedDot": {
+                                "description": "Whether a red indicator is shown.",
+                                "type": "boolean"
+                              },
+                              "urls": {
+                                "description": "Asset sources associated with the post like total.",
+                                "items": {
+                                  "description": "One asset source.",
+                                  "properties": {
+                                    "cdn": {
+                                      "description": "Content delivery network label for this asset.",
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "description": "Asset URL.",
+                                      "type": "string"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "userProfile": {
+                            "description": "Public account details, counts and profile display settings.",
+                            "minProperties": 1,
+                            "properties": {
+                              "autoSelectedTab": {
+                                "description": "Code for the tab automatically selected on the profile.",
+                                "type": "integer"
+                              },
+                              "canGuestShowMomentNews": {
+                                "description": "Whether the activity feed is marked as visible to guests.",
+                                "type": "boolean"
+                              },
+                              "collectFolder": {
+                                "description": "Collection folder counts and display options.",
+                                "properties": {
+                                  "folderCount": {
+                                    "description": "Number of collection folders reported for this profile.",
+                                    "type": "integer"
+                                  },
+                                  "recentFolderStrategy": {
+                                    "description": "Strategy code for displaying recent folders.",
+                                    "type": "integer"
+                                  },
+                                  "smartFolderCount": {
+                                    "description": "Smart folder count as text.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "digitalIdentityInfo": {
+                                "description": "Digital identity information for the account.",
+                                "properties": {
+                                  "isDigitalIdentity": {
+                                    "description": "Whether Kuaishou marks the account as a digital identity.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "enableMoment": {
+                                "description": "Whether moments are enabled in this profile context.",
+                                "type": "boolean"
+                              },
+                              "hometown": {
+                                "description": "Hometown information and display options.",
+                                "properties": {
+                                  "enableModifyHometown": {
+                                    "description": "Whether hometown editing is enabled in the reported context.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "ipLocationRefreshText": {
+                                "description": "Guidance text for refreshing the displayed IP region.",
+                                "properties": {
+                                  "guideTextFirst": {
+                                    "description": "First part of the guidance.",
+                                    "type": "string"
+                                  },
+                                  "guideTextSecond": {
+                                    "description": "Second part of the guidance.",
+                                    "type": "string"
+                                  },
+                                  "guideTextThird": {
+                                    "description": "Third part of the guidance.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "isFavorited": {
+                                "description": "Whether the account is marked as a favorite in this viewing context.",
+                                "type": "boolean"
+                              },
+                              "isFollowing": {
+                                "description": "Whether the viewer follows the account in this viewing context.",
+                                "type": "boolean"
+                              },
+                              "isFriend": {
+                                "description": "Friendship flag in this viewing context.",
+                                "type": "boolean"
+                              },
+                              "isOlympicTelecastAccount": {
+                                "description": "Kuaishou's Olympic broadcast account flag.",
+                                "type": "boolean"
+                              },
+                              "label": {
+                                "description": "Labels shown on the profile.",
+                                "properties": {
+                                  "labelGroup": {
+                                    "description": "Profile label group code.",
+                                    "type": "integer"
+                                  },
+                                  "labels": {
+                                    "description": "Profile labels in display order.",
+                                    "items": {
+                                      "description": "One profile label.",
+                                      "properties": {
+                                        "highlight": {
+                                          "description": "Whether the label is highlighted.",
+                                          "type": "boolean"
+                                        },
+                                        "labelDarkIcon": {
+                                          "description": "Icon reference for the label in dark mode.",
+                                          "type": "string"
+                                        },
+                                        "labelIcon": {
+                                          "description": "Icon reference for the label.",
+                                          "type": "string"
+                                        },
+                                        "labelType": {
+                                          "description": "Label type supplied by Kuaishou.",
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "description": "Display name of the label.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "missUInfo": {
+                                "description": "Display settings for Miss You interactions.",
+                                "properties": {
+                                  "alwaysShow": {
+                                    "description": "Persistent display flag for this interaction.",
+                                    "type": "boolean"
+                                  },
+                                  "showAlreadyMissUStatus": {
+                                    "description": "Whether a previous Miss You interaction is displayed.",
+                                    "type": "boolean"
+                                  },
+                                  "showBubble": {
+                                    "description": "Whether to show an interaction bubble.",
+                                    "type": "boolean"
+                                  },
+                                  "showMissYouButton": {
+                                    "description": "Whether the profile shows the Miss You button.",
+                                    "type": "boolean"
+                                  },
+                                  "showMissYouButtonUnFollow": {
+                                    "description": "Button visibility flag for the unfollowed state.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "modifyKwaiIdExpireInMs": {
+                                "description": "Time value in milliseconds for changes to the account handle.",
+                                "type": "integer"
+                              },
+                              "ownerCount": {
+                                "description": "Account counts reported by Kuaishou. Some counts may be absent.",
+                                "properties": {
+                                  "collect": {
+                                    "description": "Count in the collections category.",
+                                    "type": "integer"
+                                  },
+                                  "fan": {
+                                    "description": "Number of followers.",
+                                    "type": "integer"
+                                  },
+                                  "follow": {
+                                    "description": "Number of accounts this user follows.",
+                                    "type": "integer"
+                                  },
+                                  "like": {
+                                    "description": "Profile like counter. Kuaishou reports total_photo_like separately.",
+                                    "type": "integer"
+                                  },
+                                  "magicFace": {
+                                    "description": "Count in the magicFace category.",
+                                    "type": "integer"
+                                  },
+                                  "moment": {
+                                    "description": "Count in the moments category.",
+                                    "type": "integer"
+                                  },
+                                  "novelDrama": {
+                                    "description": "Count in the novelDrama category.",
+                                    "type": "integer"
+                                  },
+                                  "photo": {
+                                    "description": "Overall post count reported for the account.",
+                                    "type": "integer"
+                                  },
+                                  "photo_private": {
+                                    "description": "Count reported in the private post category.",
+                                    "type": "integer"
+                                  },
+                                  "photo_public": {
+                                    "description": "Number of public posts.",
+                                    "type": "integer"
+                                  },
+                                  "recommend": {
+                                    "description": "Count in the recommendations category.",
+                                    "type": "integer"
+                                  },
+                                  "total_photo_like": {
+                                    "description": "Total post like count reported for the account.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "personalEntrances": {
+                                "description": "Groups of shortcuts on the profile.",
+                                "items": {
+                                  "description": "One group of profile shortcuts.",
+                                  "properties": {
+                                    "entranceGroup": {
+                                      "description": "Group code used to organize shortcuts.",
+                                      "type": "integer"
+                                    },
+                                    "entrances": {
+                                      "description": "Shortcuts within this group.",
+                                      "items": {
+                                        "description": "One profile shortcut.",
+                                        "properties": {
+                                          "actionType": {
+                                            "description": "Action code assigned to the shortcut.",
+                                            "type": "integer"
+                                          },
+                                          "detail": {
+                                            "description": "Additional text for the shortcut.",
+                                            "type": "string"
+                                          },
+                                          "entranceDarkIcon": {
+                                            "description": "Icon reference for the shortcut in dark mode.",
+                                            "type": "string"
+                                          },
+                                          "entranceIcon": {
+                                            "description": "Icon reference for the shortcut.",
+                                            "type": "string"
+                                          },
+                                          "entranceName": {
+                                            "description": "Shortcut display name.",
+                                            "type": "string"
+                                          },
+                                          "entranceType": {
+                                            "description": "Type of shortcut.",
+                                            "type": "string"
+                                          },
+                                          "extParams": {
+                                            "description": "Additional parameters for the shortcut, encoded as text.",
+                                            "type": "string"
+                                          },
+                                          "group": {
+                                            "description": "Group code on the individual shortcut.",
+                                            "type": "integer"
+                                          }
+                                        },
+                                        "type": "object"
+                                      },
+                                      "type": "array"
+                                    },
+                                    "style": {
+                                      "description": "Display style code for the shortcut group.",
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "profile": {
+                                "description": "Account identity and public profile information.",
+                                "properties": {
+                                  "bigHeadUrls": {
+                                    "description": "Available sources for the large profile picture.",
+                                    "items": {
+                                      "description": "One source for the large profile picture.",
+                                      "properties": {
+                                        "cdn": {
+                                          "description": "Content delivery network label for this asset.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "Asset URL.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "headurl": {
+                                    "description": "Profile picture URL.",
+                                    "type": "string"
+                                  },
+                                  "headurls": {
+                                    "description": "Available profile picture sources.",
+                                    "items": {
+                                      "description": "One source for the profile picture.",
+                                      "properties": {
+                                        "cdn": {
+                                          "description": "Content delivery network label for this asset.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "Asset URL.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "isFavorited": {
+                                    "description": "Whether the account is marked as a favorite in this viewing context.",
+                                    "type": "boolean"
+                                  },
+                                  "multiBackground": {
+                                    "description": "Group of background images for the profile.",
+                                    "properties": {
+                                      "backgrounds": {
+                                        "description": "Background entries for the profile.",
+                                        "items": {
+                                          "description": "One profile background.",
+                                          "properties": {
+                                            "backgroundImage": {
+                                              "description": "Available image sources for this background.",
+                                              "items": {
+                                                "description": "One source for the background image.",
+                                                "properties": {
+                                                  "cdn": {
+                                                    "description": "Content delivery network label for this asset.",
+                                                    "type": "string"
+                                                  },
+                                                  "url": {
+                                                    "description": "Asset URL.",
+                                                    "type": "string"
+                                                  }
+                                                },
+                                                "type": "object"
+                                              },
+                                              "type": "array"
+                                            },
+                                            "id": {
+                                              "description": "Background identifier.",
+                                              "type": "string"
+                                            }
+                                          },
+                                          "type": "object"
+                                        },
+                                        "type": "array"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "profilePagePrefetchInfo": {
+                                    "description": "Prefetch information for the profile page.",
+                                    "properties": {
+                                      "profilePageType": {
+                                        "description": "Kuaishou page type code for profile prefetching.",
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "user_id": {
+                                    "description": "Numeric Kuaishou ID of the account. Use a lossless integer representation for large IDs.",
+                                    "type": "integer"
+                                  },
+                                  "user_name": {
+                                    "description": "Display name on the profile.",
+                                    "type": "string"
+                                  },
+                                  "user_profile_bg_url": {
+                                    "description": "Profile cover image URL.",
+                                    "type": "string"
+                                  },
+                                  "user_profile_bg_urls": {
+                                    "description": "Available profile cover image sources.",
+                                    "items": {
+                                      "description": "One source for the profile cover image.",
+                                      "properties": {
+                                        "cdn": {
+                                          "description": "Content delivery network label for this asset.",
+                                          "type": "string"
+                                        },
+                                        "url": {
+                                          "description": "Asset URL.",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "type": "object"
+                                    },
+                                    "type": "array"
+                                  },
+                                  "user_sex": {
+                                    "description": "Gender label supplied for the account.",
+                                    "type": "string"
+                                  },
+                                  "user_text": {
+                                    "description": "Biography shown on the profile.",
+                                    "type": "string"
+                                  },
+                                  "verified": {
+                                    "description": "Whether Kuaishou marks this account as verified.",
+                                    "type": "boolean"
+                                  },
+                                  "visitorBeFollowed": {
+                                    "description": "Follow relationship flag for the visitor in this viewing context.",
+                                    "type": "boolean"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "profilePagePrefetchInfo": {
+                                "description": "Prefetch information for the profile page.",
+                                "properties": {
+                                  "profilePageType": {
+                                    "description": "Kuaishou page type code for profile prefetching.",
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "school": {
+                                "description": "School information and editing options.",
+                                "properties": {
+                                  "enableModifySchool": {
+                                    "description": "Whether school information is marked as editable.",
+                                    "type": "boolean"
+                                  },
+                                  "userSchoolList": {
+                                    "description": "School entries reported for the profile. The list can be empty.",
+                                    "items": {},
+                                    "type": "array"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "showCount": {
+                                "description": "Whether the profile is set to display counts.",
+                                "type": "boolean"
+                              },
+                              "tabList": {
+                                "description": "Tabs included on the profile page.",
+                                "items": {
+                                  "description": "One profile tab.",
+                                  "properties": {
+                                    "holdEmptyCount": {
+                                      "description": "Flag for handling an empty tab count.",
+                                      "type": "boolean"
+                                    },
+                                    "name": {
+                                      "description": "Tab display name.",
+                                      "type": "string"
+                                    },
+                                    "show": {
+                                      "description": "Display code for this tab.",
+                                      "type": "integer"
+                                    },
+                                    "tabLogName": {
+                                      "description": "Tab name used for event reporting.",
+                                      "type": "string"
+                                    },
+                                    "type": {
+                                      "description": "Tab type code.",
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "userSettingOption": {
+                                "description": "Account settings as reported by Kuaishou. String flags retain their original encoding.",
+                                "properties": {
+                                  "acquaintance_deny": {
+                                    "description": "Account discovery setting for acquaintances.",
+                                    "type": "string"
+                                  },
+                                  "allow_others_reward_me": {
+                                    "description": "Setting for receiving rewards from other users.",
+                                    "type": "string"
+                                  },
+                                  "at_me_tab_privacy_setting": {
+                                    "description": "Privacy option code for the mentions tab.",
+                                    "type": "integer"
+                                  },
+                                  "auto_save_to_local": {
+                                    "description": "Local automatic save setting.",
+                                    "type": "string"
+                                  },
+                                  "comment_deny": {
+                                    "description": "Comment restriction setting.",
+                                    "type": "string"
+                                  },
+                                  "disable_im_online_status": {
+                                    "description": "Online status visibility setting for chat.",
+                                    "type": "string"
+                                  },
+                                  "disable_nearby_online_status": {
+                                    "description": "Online status visibility setting for nearby users.",
+                                    "type": "string"
+                                  },
+                                  "disable_push_my_comments_to_others": {
+                                    "description": "Notification setting for sharing comments with other users.",
+                                    "type": "string"
+                                  },
+                                  "disable_screenshot_feedback": {
+                                    "description": "Screenshot feedback setting.",
+                                    "type": "string"
+                                  },
+                                  "disable_smart_album_tabs": {
+                                    "description": "Smart album tab setting.",
+                                    "type": "string"
+                                  },
+                                  "download_deny": {
+                                    "description": "General download restriction setting.",
+                                    "type": "string"
+                                  },
+                                  "enable_hdr_video": {
+                                    "description": "HDR video setting.",
+                                    "type": "string"
+                                  },
+                                  "enable_local_intelligence_album": {
+                                    "description": "Local smart album setting.",
+                                    "type": "string"
+                                  },
+                                  "enable_moment_comment_deny": {
+                                    "description": "Comment restriction setting for moments.",
+                                    "type": "string"
+                                  },
+                                  "enable_photo_viewer": {
+                                    "description": "Post viewer setting.",
+                                    "type": "string"
+                                  },
+                                  "enable_show_album_in_profile": {
+                                    "description": "Album visibility setting on the profile.",
+                                    "type": "string"
+                                  },
+                                  "follow_fans_list": {
+                                    "description": "Visibility option code for follower and following lists.",
+                                    "type": "integer"
+                                  },
+                                  "gift_unfollow": {
+                                    "description": "Gift setting for accounts without a follow relationship.",
+                                    "type": "string"
+                                  },
+                                  "message_deny": {
+                                    "description": "Message restriction setting.",
+                                    "type": "string"
+                                  },
+                                  "missu_deny": {
+                                    "description": "Restriction setting for the Miss You feature.",
+                                    "type": "string"
+                                  },
+                                  "not_allow_find_me_by_mobile": {
+                                    "description": "Setting for account discovery by phone number.",
+                                    "type": "string"
+                                  },
+                                  "not_public_collect": {
+                                    "description": "Collection visibility setting.",
+                                    "type": "string"
+                                  },
+                                  "not_recommend_to_contacts": {
+                                    "description": "Recommendation setting for contacts.",
+                                    "type": "string"
+                                  },
+                                  "not_recommend_to_qq_friends": {
+                                    "description": "Recommendation setting for QQ friends.",
+                                    "type": "string"
+                                  },
+                                  "not_share_live_stream_fragment": {
+                                    "description": "Sharing restriction setting for livestream clips.",
+                                    "type": "string"
+                                  },
+                                  "photo_download_deny": {
+                                    "description": "Post download restriction setting.",
+                                    "type": "string"
+                                  },
+                                  "photo_share_add_watermark": {
+                                    "description": "Watermark setting for shared posts.",
+                                    "type": "string"
+                                  },
+                                  "privacyNewsAuthority": {
+                                    "description": "Visibility settings for account activity.",
+                                    "properties": {
+                                      "bandedUserCounts": {
+                                        "description": "User count associated with the activity visibility setting.",
+                                        "type": "integer"
+                                      },
+                                      "userPrivacyNewsAuthorityType": {
+                                        "description": "Visibility option code for account activity.",
+                                        "type": "integer"
+                                      }
+                                    },
+                                    "type": "object"
+                                  },
+                                  "privacy_location": {
+                                    "description": "Location privacy setting.",
+                                    "type": "string"
+                                  },
+                                  "privacy_news": {
+                                    "description": "Activity feed privacy setting.",
+                                    "type": "string"
+                                  },
+                                  "privacy_user": {
+                                    "description": "Profile privacy setting reported as a string.",
+                                    "type": "string"
+                                  },
+                                  "show_same_follow_deny": {
+                                    "description": "Setting for the display of accounts followed in common.",
+                                    "type": "string"
+                                  },
+                                  "show_story_entrance": {
+                                    "description": "Story shortcut visibility setting.",
+                                    "type": "string"
+                                  },
+                                  "wifi_preupload_deny": {
+                                    "description": "Pre-upload setting for Wi-Fi connections.",
+                                    "type": "string"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "verified": {
+                                "description": "Whether Kuaishou marks this account as verified.",
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        },
+                        "required": [
+                          "result",
+                          "userProfile"
+                        ],
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "$ref": "#/components/responses/ResultBadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/ResultUnauthorizedResponse"
+          },
+          "403": {
+            "$ref": "#/components/responses/ResultForbiddenResponse"
+          },
+          "429": {
+            "$ref": "#/components/responses/ResultTooManyRequestsResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ResultInternalServerErrorResponse"
+          },
+          "503": {
+            "$ref": "#/components/responses/ResultServiceUnavailableResponse"
+          }
+        },
+        "summary": "User Profile",
+        "tags": [
+          "Kuaishou"
+        ],
+        "x-api-version": "v2",
+        "x-docs-slug": "user-profile-v2",
+        "x-endpoint-family": "kuaishou_get_user_detail",
+        "x-highlights": [],
+        "x-order": "16001550",
+        "x-search-aliases": [
+          "Kuaishou user details",
+          "Kuaishou creator profile",
+          "快手用户详情",
+          "快手用户资料",
+          "快手达人主页"
+        ]
+      }
+    },
     "/api/kuaishou/get-user-video-list/v2": {
       "get": {
         "description": "Retrieve public videos published by a Kuaishou user, with optional cursor-based pagination. Use it to review a creator's content history or select videos for detail and comment requests.",
@@ -72275,6 +73067,7 @@
     },
     "/api/shopee/get-item-reviews/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves reviews for a specified Shopee item with offset pagination and a rating filter.",
         "operationId": "getApiShopeeGetItemReviewsV1",
         "parameters": [
@@ -72376,6 +73169,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "item-reviews-v1",
         "x-endpoint-family": "shopee_get_item_reviews",
         "x-highlights": [],
@@ -72662,6 +73456,7 @@
     },
     "/api/shopee/get-item-sku-models/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves observed SKU models for a Shopee item with offset and rating filters.",
         "operationId": "getApiShopeeGetItemSkuModelsV1",
         "parameters": [
@@ -72763,6 +73558,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "item-sku-models-v1",
         "x-endpoint-family": "shopee_get_item_sku_models",
         "x-highlights": [],
@@ -73306,6 +74102,7 @@
     },
     "/api/shopee/get-shop-base/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves the basic Shopee shop profile by username and marketplace site.",
         "operationId": "getApiShopeeGetShopBaseV1",
         "parameters": [
@@ -73378,6 +74175,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-basic-profile-v1",
         "x-endpoint-family": "shopee_get_shop_base",
         "x-highlights": [],
@@ -73583,6 +74381,7 @@
     },
     "/api/shopee/get-shop-detail/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves detailed Shopee shop information by username and marketplace site.",
         "operationId": "getApiShopeeGetShopDetailV1",
         "parameters": [
@@ -73655,6 +74454,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-details-v1",
         "x-endpoint-family": "shopee_get_shop_detail",
         "x-highlights": [],
@@ -73668,6 +74468,7 @@
     },
     "/api/shopee/get-shop-item-list/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves Shopee item cards for a shop username in the selected marketplace site.",
         "operationId": "getApiShopeeGetShopItemListV1",
         "parameters": [
@@ -73740,6 +74541,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-item-list-v1",
         "x-endpoint-family": "shopee_get_shop_item_list",
         "x-highlights": [],
@@ -73753,6 +74555,7 @@
     },
     "/api/shopee/get-shop-reviews-rich/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves enriched Shopee shop reviews using a zero-based result offset.",
         "operationId": "getApiShopeeGetShopReviewsRichV1",
         "parameters": [
@@ -74037,6 +74840,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "rich-shop-reviews-v1",
         "x-endpoint-family": "shopee_get_shop_reviews_rich",
         "x-highlights": [],
@@ -74050,6 +74854,7 @@
     },
     "/api/shopee/get-shop-reviews/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves Shopee shop reviews with offset pagination and a rating filter.",
         "operationId": "getApiShopeeGetShopReviewsV1",
         "parameters": [
@@ -74141,6 +74946,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-reviews-v1",
         "x-endpoint-family": "shopee_get_shop_reviews",
         "x-highlights": [],
@@ -74154,6 +74960,7 @@
     },
     "/api/shopee/get-shop-seo/v1": {
       "get": {
+        "deprecated": true,
         "description": "Retrieves a Shopee shop profile and rating summary by marketplace site and shop ID.",
         "operationId": "getApiShopeeGetShopSeoV1",
         "parameters": [
@@ -74227,6 +75034,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "shop-profile-and-rating-summary-v1",
         "x-endpoint-family": "shopee_get_shop_seo",
         "x-highlights": [],
@@ -74240,6 +75048,7 @@
     },
     "/api/shopee/search-item-list/v1": {
       "get": {
+        "deprecated": true,
         "description": "Searches Shopee items by keyword in the selected marketplace site.",
         "operationId": "getApiShopeeSearchItemListV1",
         "parameters": [
@@ -74436,6 +75245,7 @@
           "Shopee"
         ],
         "x-api-version": "v1",
+        "x-docs-hidden": true,
         "x-docs-slug": "item-search-v1",
         "x-endpoint-family": "shopee_search_item_list",
         "x-highlights": [],
@@ -150856,5 +151666,5 @@
       "x-platform-id": "aliexpress"
     }
   ],
-  "x-openapi-release-id": "e0d766ff8fe338ec"
+  "x-openapi-release-id": "510f326306e7c1a6"
 }
